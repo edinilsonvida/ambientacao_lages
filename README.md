@@ -4,7 +4,7 @@ Página única (HTML estático) para recepcionar novos servidores — **TAEs e d
 
 ## Como usar
 
-Abra `ambientacao-ifsc-lages.html` em qualquer navegador. Não há build, servidor nem dependências locais; os ícones vêm do Font Awesome via CDN (sem internet, a página funciona, mas sem ícones).
+Abra `index.html` em qualquer navegador. Não há build, servidor nem dependências locais; os ícones vêm do Font Awesome via CDN (sem internet, a página funciona, mas sem ícones).
 
 Para publicar, basta hospedar o arquivo em qualquer servidor web estático (GitHub Pages, intranet, Google Sites via incorporação etc.).
 
