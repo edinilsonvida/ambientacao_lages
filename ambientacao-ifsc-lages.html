@@ -31,10 +31,32 @@
   nav.topo .marca{font-weight:700;color:var(--verde-esc);display:flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap;margin-right:12px}
   nav.topo .marca .logo{width:30px;height:30px;border-radius:8px;background:var(--verde);color:#fff;display:grid;place-items:center;font-size:.9rem}
   nav.topo .marca .logo i{color:#fff}
-  .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin;flex:1}
-  .links a{text-decoration:none;color:var(--cinza);font-size:.86rem;padding:6px 10px;border-radius:8px;white-space:nowrap}
-  .links a:hover{background:var(--verde-claro);color:var(--verde-esc)}
-  .links a.ativo{background:var(--verde);color:#fff}
+  .menu{display:flex;gap:2px;margin:0 0 0 auto;padding:0;list-style:none;height:100%}
+  .grp{position:relative;display:flex;align-items:center}
+  .grp-btn{border:0;background:none;font:inherit;font-size:.9rem;color:var(--cinza);padding:7px 12px;border-radius:8px;cursor:pointer;display:flex;gap:6px;align-items:center;white-space:nowrap}
+  .grp-btn i{font-size:.65rem;color:inherit;transition:transform .2s}
+  .grp:hover .grp-btn,.grp.aberto .grp-btn{background:var(--verde-claro);color:var(--verde-esc)}
+  .grp.ativo .grp-btn{color:var(--verde-esc);font-weight:600;box-shadow:inset 0 -2px 0 var(--verde)}
+  .sub-menu{position:absolute;top:100%;right:0;min-width:230px;background:#fff;border:1px solid var(--linha);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.12);padding:6px;display:none}
+  .grp:hover .sub-menu,.grp:focus-within .sub-menu,.grp.aberto .sub-menu{display:block}
+  .grp:hover .grp-btn i,.grp.aberto .grp-btn i{transform:rotate(180deg)}
+  .sub-menu a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--tinta);font-size:.9rem;padding:8px 10px;border-radius:8px}
+  .sub-menu a i{width:1.1em;text-align:center}
+  .sub-menu a:hover{background:var(--verde-claro);color:var(--verde-esc)}
+  .sub-menu a.ativo{background:var(--verde);color:#fff}
+  .sub-menu a.ativo i{color:#fff}
+  .menu-btn{display:none;margin-left:auto;border:1.5px solid var(--linha);background:#fff;font:inherit;font-weight:600;color:var(--verde-esc);padding:7px 14px;border-radius:10px;cursor:pointer;gap:8px;align-items:center}
+  @media(max-width:900px){
+    .menu-btn{display:inline-flex}
+    .menu{display:none;position:absolute;top:60px;left:0;right:0;height:auto;background:#fff;border-bottom:1px solid var(--linha);box-shadow:0 12px 30px rgba(0,0,0,.12);padding:10px 20px 16px;max-height:calc(100vh - 60px);overflow-y:auto;flex-direction:column;gap:0}
+    .menu.aberto{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 16px}
+    .grp{display:block}
+    .grp-btn{pointer-events:none;padding:10px 10px 4px;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+    .grp-btn i{display:none}
+    .grp:hover .grp-btn,.grp.aberto .grp-btn{background:none}
+    .grp.ativo .grp-btn{box-shadow:none}
+    .sub-menu,.grp:hover .sub-menu{display:block;position:static;border:0;box-shadow:none;padding:0;min-width:0}
+  }
 
   /* Topo */
   header.hero{background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.14),transparent 40%),linear-gradient(135deg,var(--verde-esc),var(--verde));color:#fff;padding:64px 0 0;overflow:hidden}
@@ -208,24 +230,43 @@
 <nav class="topo" aria-label="Seções">
   <div class="wrap">
     <a class="marca" href="#"><span class="logo"><i class="fa-solid fa-compass" aria-hidden="true"></i></span> Ambientação · Lages</a>
-    <div class="links">
-      <a href="#checklist">Checklist</a>
-      <a href="#programa">Programa</a>
-      <a href="#sistemas">Sistemas</a>
-      <a href="#portal">Portal do Servidor</a>
-      <a href="#carreiras">Carreiras</a>
-      <a href="#direitos">Direitos</a>
-      <a href="#rdp">RDP</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#psad">PSAD/RSAD</a>
-      <a href="#desenvolvimento">RSC e afastamentos</a>
-      <a href="#comissoes">Comissões</a>
-      <a href="#campus">O câmpus</a>
-      <a href="#contatos">Contatos</a>
-      <a href="#documentos">Documentos</a>
-      <a href="#faq">Dúvidas</a>
-      <a href="#glossario">Glossário</a>
-    </div>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu"><i class="fa-solid fa-bars" aria-hidden="true"></i> Menu</button>
+    <ul class="menu" id="menu">
+      <li class="grp"><button class="grp-btn" aria-haspopup="true">Primeiros passos <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+        <div class="sub-menu">
+          <a href="#checklist"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Checklist de chegada</a>
+          <a href="#programa"><i class="fa-solid fa-route" aria-hidden="true"></i> Programa de ambientação</a>
+          <a href="#faq"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> Dúvidas frequentes</a>
+        </div></li>
+      <li class="grp"><button class="grp-btn" aria-haspopup="true">Sistemas <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+        <div class="sub-menu">
+          <a href="#sistemas"><i class="fa-solid fa-link" aria-hidden="true"></i> Sistemas e links</a>
+          <a href="#portal"><i class="fa-solid fa-house-user" aria-hidden="true"></i> Portal do Servidor</a>
+        </div></li>
+      <li class="grp"><button class="grp-btn" aria-haspopup="true">Vida funcional <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+        <div class="sub-menu">
+          <a href="#carreiras"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Carreiras</a>
+          <a href="#direitos"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Direitos e deveres</a>
+          <a href="#desenvolvimento"><i class="fa-solid fa-award" aria-hidden="true"></i> RSC e afastamentos</a>
+          <a href="#comissoes"><i class="fa-solid fa-people-group" aria-hidden="true"></i> Comissões</a>
+        </div></li>
+      <li class="grp"><button class="grp-btn" aria-haspopup="true">Docência <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+        <div class="sub-menu">
+          <a href="#rdp"><i class="fa-solid fa-book-open-reader" aria-hidden="true"></i> RDP</a>
+          <a href="#projetos"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Projetos</a>
+          <a href="#psad"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> PSAD e RSAD</a>
+        </div></li>
+      <li class="grp"><button class="grp-btn" aria-haspopup="true">Câmpus <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+        <div class="sub-menu">
+          <a href="#campus"><i class="fa-solid fa-school" aria-hidden="true"></i> O câmpus e os cursos</a>
+          <a href="#contatos"><i class="fa-solid fa-address-book" aria-hidden="true"></i> Contatos dos setores</a>
+        </div></li>
+      <li class="grp"><button class="grp-btn" aria-haspopup="true">Referências <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+        <div class="sub-menu">
+          <a href="#documentos"><i class="fa-solid fa-folder-tree" aria-hidden="true"></i> Documentos e normas</a>
+          <a href="#glossario"><i class="fa-solid fa-spell-check" aria-hidden="true"></i> Glossário</a>
+        </div></li>
+    </ul>
   </div>
 </nav>
 
@@ -298,6 +339,8 @@
       <div class="item"><input type="checkbox" id="c7"><label for="c7">Participar do Acolhimento no Câmpus (Etapa 1)</label></div>
       <div class="item"><input type="checkbox" id="c8"><label for="c8">Fazer um tour pelo câmpus: salas, laboratórios, biblioteca, setores de atendimento</label></div>
       <div class="item"><input type="checkbox" id="c9"><label for="c9">Cadastrar-se na <a href="https://www.ifsc.edu.br/web/campus-lages/bibliotecas" target="_blank" rel="noopener">biblioteca do câmpus</a><small><a href="mailto:bib.lgs@ifsc.edu.br">bib.lgs@ifsc.edu.br</a> · 3221-4240</small></label></div>
+      <div class="item"><input type="checkbox" id="c28"><label for="c28">Cadastrar dependentes na CGP<small>Necessário para auxílios, saúde suplementar, IR e licença por doença em pessoa da família.</small></label></div>
+      <div class="item"><input type="checkbox" id="c29"><label for="c29">Avaliar a adesão à previdência complementar (<a href="https://www.funpresp.com.br" target="_blank" rel="noopener">Funpresp-Exe</a>)<small>Quem ingressou a partir de 05/2013 se aposenta limitado ao teto do RGPS. Veja <a href="#direitos">Previdência</a>.</small></label></div>
       <div class="item"><input type="checkbox" id="c10"><label for="c10">Verificar com a CGP benefícios a requerer (auxílio-transporte, pré-escolar, saúde suplementar) pelo SIGRH<small>Veja <a href="https://www.ifsc.edu.br/web/portal-do-servidor/beneficios-legais" target="_blank" rel="noopener">Benefícios Legais</a> no Portal do Servidor.</small></label></div>
     </div>
 
@@ -337,7 +380,28 @@
       <div class="etapa"><div class="n">5</div><h4>Curso: Ambientação na Rede Federal de EPT</h4><div class="ch">20h · EaD (Moodle)</div></div>
       <div class="etapa"><div class="n">6</div><h4>Programa de Desenvolvimento Inicial (PDI)</h4><div class="ch">obrigatório para ingressos a partir de 07/02/2025 (Decreto nº 12.374/2025)</div></div>
     </div>
-    <p class="nota"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> A chave de inscrição do curso EaD e o cronograma das etapas no câmpus são informados pela CGP (<a href="mailto:cgp.lgs@ifsc.edu.br">cgp.lgs@ifsc.edu.br</a> · (49) 3221-4211). Documento de referência: <a href="https://www.ifsc.edu.br/documents/d/asset-library-18564076/programa-de-ambientacao-de-novos-servidores-pdf" target="_blank" rel="noopener">Programa de Ambientação de Novos Servidores</a> <span class="tag pdf">PDF</span></p>
+    <p class="nota"><i class="fa-solid fa-key" aria-hidden="true"></i> <strong>Curso EaD (Etapa 5):</strong> no <a href="https://moodle.ifsc.edu.br/" target="_blank" rel="noopener">Moodle</a>, procure “Ambientação de Servidores na Rede Federal de Educação Profissional e Tecnológica”. A chave de inscrição divulgada no manual institucional é <code>ambienta2023</code>; se não funcionar, peça a atual à CGP (<a href="mailto:cgp.lgs@ifsc.edu.br">cgp.lgs@ifsc.edu.br</a> · (49) 3221-4211), que também informa o cronograma das etapas no câmpus.</p>
+
+    <h3 class="titulo">Conheça o IFSC</h3>
+    <div class="info">
+      <div class="bloco">
+        <h4><i class="fa-solid fa-landmark" aria-hidden="true"></i> Quem somos</h4>
+        Autarquia federal vinculada ao MEC, por meio da SETEC, com autonomia administrativa, patrimonial, financeira, didático-pedagógica e disciplinar. Tem <strong>22 câmpus</strong> em todas as regiões de Santa Catarina e a Reitoria em Florianópolis. Os servidores são regidos pela Lei nº 8.112/1990.
+      </div>
+      <div class="bloco">
+        <h4><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Missão</h4>
+        Promover a inclusão e formar cidadãos, por meio da educação profissional, científica e tecnológica, gerando, difundindo e aplicando conhecimento e inovação, contribuindo para o desenvolvimento socioeconômico e cultural.
+      </div>
+      <div class="bloco">
+        <h4><i class="fa-solid fa-eye" aria-hidden="true"></i> Visão</h4>
+        Ser instituição de excelência na educação profissional, científica e tecnológica, fundamentada na gestão participativa e na indissociabilidade entre ensino, pesquisa e extensão.
+      </div>
+      <div class="bloco">
+        <h4><i class="fa-solid fa-heart" aria-hidden="true"></i> Valores</h4>
+        <strong>Ética</strong>, <strong>Compromisso Social</strong>, <strong>Equidade</strong>, <strong>Democracia</strong>, <strong>Sustentabilidade</strong> e <strong>Qualidade</strong>.
+      </div>
+    </div>
+    <p class="nota">Documentos de referência: <a href="https://www.ifsc.edu.br/documents/d/asset-library-18564076/programa-de-ambientacao-de-novos-servidores-pdf" target="_blank" rel="noopener">Manual do Servidor / Programa de Ambientação</a> <span class="tag pdf">PDF</span> (edição do Câmpus Araranguá, base para as seções de carreira, benefícios e saúde deste guia).</p>
   </div>
 </section>
 
@@ -434,6 +498,68 @@
         <p class="refs"><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12772.htm" target="_blank" rel="noopener">Lei nº 12.772/2012<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></a> <a href="https://linkdigital.ifsc.edu.br/files/Resolucao_07_2023_CDP_-_Programa_Avaliacao_Desempenho_Estveis.pdf" target="_blank" rel="noopener">Avaliação de desempenho (Res. 07/2023/CDP)<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></a></p>
       </div>
     </div>
+
+    <h3 class="titulo">Detalhes da carreira TAE <span class="tag tae">TAE</span></h3>
+    <details><summary>Classes e níveis</summary><div>
+      <p>Os cargos são agrupados nas classes <strong>C, D e E</strong>, conforme escolaridade, responsabilidade, conhecimentos, experiência, risco e esforço exigidos. Cada classe tem <strong>19 níveis</strong>. Progride-se de nível dentro da mesma classe: não há passagem de uma classe para outra (quem ingressa na classe D permanece na D).</p>
+    </div></details>
+    <details><summary>Progressão por capacitação profissional</summary><div>
+      <p>Mudança de nível pela obtenção de certificados em cursos compatíveis com o cargo e o ambiente organizacional. É possível somar certificados para atingir a carga mínima, desde que <strong>cada curso tenha pelo menos 20 horas</strong>. O pedido é feito à CGP, que analisa os requisitos e o interstício.</p>
+      <div class="tabela-wrap" style="max-width:420px;margin:10px 0">
+        <table>
+          <thead><tr><th>Nível de classificação</th><th>Carga horária de capacitação</th></tr></thead>
+          <tbody><tr><td>A</td><td>40 horas</td></tr><tr><td>B</td><td>60 horas</td></tr><tr><td>C</td><td>90 horas</td></tr><tr><td>D</td><td>120 horas</td></tr><tr><td>E</td><td>150 horas</td></tr></tbody>
+        </table>
+      </div>
+      <p>Tabela conforme a <a href="https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2025/Lei/L15141.htm" target="_blank" rel="noopener">Lei nº 15.141/2025</a>. Cursos gratuitos: <a href="https://moodle.ifsc.edu.br/" target="_blank" rel="noopener">Moodle IFSC</a>, <a href="https://www.escolavirtual.gov.br" target="_blank" rel="noopener">Escola Virtual.Gov (ENAP)</a> e <a href="https://www.ev.org.br/" target="_blank" rel="noopener">Escola Virtual da Fundação Bradesco</a>. Os certificados de cursos do IFSC são solicitados pelo SIGRH.</p>
+    </div></details>
+    <details><summary>Progressão por mérito profissional</summary><div>
+      <p>Passagem para o nível imediatamente seguinte a cada <strong>12 meses</strong> de efetivo exercício, desde que o resultado no programa de avaliação de desempenho seja positivo.</p>
+    </div></details>
+    <details><summary>Incentivo à Qualificação (IQ): tabela de percentuais</summary><div>
+      <p>Pago a quem tem escolaridade formal (curso reconhecido pelo MEC) superior à exigida para o cargo. O requerimento está no SIGRH e é enviado em meio digital à CGP com os documentos; a CGP abre o processo. Verifique se o curso tem relação direta ou indireta com o ambiente organizacional, pois isso pode afetar o percentual.</p>
+      <div class="tabela-wrap" style="max-width:560px;margin:10px 0">
+        <table>
+          <thead><tr><th>Escolaridade superior à exigida</th><th>Percentual</th></tr></thead>
+          <tbody>
+            <tr><td>Ensino fundamental completo</td><td>10%</td></tr>
+            <tr><td>Ensino médio completo</td><td>15%</td></tr>
+            <tr><td>Ensino médio profissionalizante ou com curso técnico</td><td>20%</td></tr>
+            <tr><td>Graduação</td><td>25%</td></tr>
+            <tr><td>Especialização (360h ou mais)</td><td>30%</td></tr>
+            <tr><td>Mestrado</td><td>52%</td></tr>
+            <tr><td>Doutorado</td><td>75%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Percentuais conforme a Lei nº 15.141/2025.</p>
+    </div></details>
+
+    <h3 class="titulo">Detalhes da carreira docente EBTT <span class="tag doc">Docente</span></h3>
+    <details><summary>Estrutura da carreira</summary><div>
+      <p>Carreira estruturada pela Lei nº 11.784/2008 e reenquadrada a partir de 1º/01/2025 pela <a href="https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2025/Lei/L15141.htm" target="_blank" rel="noopener">Lei nº 15.141/2025</a>:</p>
+      <ul>
+        <li><strong>Classe A:</strong> 1 nível</li>
+        <li><strong>Classe B:</strong> 4 níveis</li>
+        <li><strong>Classe C:</strong> 4 níveis</li>
+        <li><strong>Classe Titular:</strong> 1 nível</li>
+      </ul>
+    </div></details>
+    <details><summary>Progressão e promoção</summary><div>
+      <ul>
+        <li><strong>Progressão por mérito/desempenho acadêmico</strong> (art. 14, § 2º, Lei nº 12.772/2012): interstício de <strong>24 meses</strong> em cada nível (<strong>36 meses</strong> da Classe A para a B) e aprovação na avaliação de desempenho. <strong>Não precisa de requerimento:</strong> a CGP monitora os prazos e lança a progressão.</li>
+        <li><strong>Promoção à Classe Titular:</strong> 24 meses no último nível da Classe C, título de doutor, aprovação na avaliação de desempenho e aprovação de memorial descritivo (ensino, pesquisa, extensão, gestão e produção profissional) <em>ou</em> defesa de tese acadêmica inédita.</li>
+      </ul>
+    </div></details>
+    <details><summary>Como pedir a Retribuição por Titulação (RT)</summary><div>
+      <p>Preencha o requerimento no SIGRH, junte o diploma ou a ata de defesa e os demais comprovantes exigidos e envie tudo digitalmente à CGP, que abre o processo.</p>
+    </div></details>
+    <details><summary>Professor substituto: direitos e restrições</summary><div>
+      <p>A contratação temporária segue a <a href="https://www.planalto.gov.br/ccivil_03/leis/l8745cons.htm" target="_blank" rel="noopener">Lei nº 8.745/1993</a>. Os deveres são os mesmos dos servidores efetivos.</p>
+      <p><strong>Tem direito a:</strong> ajuda de custo, diárias, gratificação natalina, adicionais (insalubridade, periculosidade, noturno, serviço extraordinário), adicional de férias, férias de 30 dias, ausências legais (doação de sangue: 1 dia; alistamento eleitoral: 2 dias; casamento e luto: 8 dias), direito de petição, auxílio-transporte, auxílio-alimentação, assistência pré-escolar, licença-paternidade de 20 dias e licença-gestante de 120 dias (sem a prorrogação de 60 dias). Auxílio-doença e salário-maternidade são pagos pelo INSS.</p>
+      <p><strong>Não tem direito a:</strong> FGTS; licença por motivo de doença em pessoa da família; estabilidade da gestante (há indenização proporcional ao tempo de gestação no fim do contrato); afastamento para capacitação ou congressos. Também não pode ser recontratado antes de <strong>24 meses</strong> do fim do contrato anterior, nem ter empresa em seu nome, salvo como sócio cotista.</p>
+      <p><strong>Atestados:</strong> o substituto passa por perícia desde o primeiro dia de afastamento e, após 15 dias, pela perícia do INSS.</p>
+    </div></details>
   </div>
 </section>
 
@@ -443,9 +569,43 @@
     <h2><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Direitos e deveres — o básico</h2>
     <p class="sub">Um resumo para orientar. Em caso concreto, sempre confirme com a CGP e com a legislação vigente.</p>
 
-    <details><summary>Férias e adicional de férias</summary><div>As férias são adquiridas após 12 meses de efetivo exercício: 30 dias para TAEs (parceláveis em até três etapas) e 45 dias para docentes, conforme o calendário acadêmico. O adicional corresponde a 1/3 da remuneração do período. A programação é feita no SouGov.br, com homologação da chefia. <a href="https://www.ifsc.edu.br/web/portal-do-servidor/cadastro-jornada-de-trabalho-e-ferias" target="_blank" rel="noopener">Saiba mais</a>.</div></details>
-    <details><summary>Gratificação natalina (13º)</summary><div>Paga em duas parcelas, normalmente em junho e em novembro.</div></details>
-    <details><summary>Auxílios e benefícios</summary><div>Auxílio-alimentação, auxílio-transporte, assistência pré-escolar, auxílio-natalidade e ressarcimento de saúde suplementar. Os pedidos são feitos via SIGRH e encaminhados à CGP. Os valores são atualizados pelo governo federal — consulte a CGP e a página <a href="https://www.ifsc.edu.br/web/portal-do-servidor/beneficios-legais" target="_blank" rel="noopener">Benefícios Legais</a>.</div></details>
+    <details><summary>Férias, adicional e antecipações</summary><div>
+      <p>As férias são adquiridas após 12 meses de efetivo exercício: <strong>30 dias para TAEs</strong> (parceláveis em até três etapas) e <strong>45 dias para docentes</strong>, agendados conforme o recesso escolar e o calendário acadêmico. A marcação é feita pelo próprio servidor no período aberto pela CGP, que avisa por e-mail; depois, a chefia homologa.</p>
+      <ul>
+        <li><strong>Adicional de 1/3</strong> da remuneração, pago junto com o primeiro período, se as férias forem parceladas. Funções de chefia entram no cálculo.</li>
+        <li><strong>Antecipação salarial:</strong> até 70% da remuneração proporcional aos dias de férias, descontada 60 dias após o retorno.</li>
+        <li><strong>Adiantamento de 50% do 13º:</strong> pode ser pedido por quem tira férias entre janeiro e junho. Para férias entre julho e dezembro, a metade já é paga automaticamente em junho.</li>
+      </ul>
+      <p>Planeje-se: as antecipações reduzem os salários seguintes. <a href="https://www.ifsc.edu.br/web/portal-do-servidor/cadastro-jornada-de-trabalho-e-ferias" target="_blank" rel="noopener">Saiba mais</a>.</p>
+    </div></details>
+    <details><summary>Gratificação natalina (13º)</summary><div>Corresponde a 1/12 da remuneração de dezembro por mês de exercício no ano (art. 63 da Lei nº 8.112/1990). É paga em duas parcelas: na folha de <strong>junho</strong> e na de <strong>novembro</strong>.</div></details>
+    <details><summary>Auxílios e benefícios: como pedir</summary><div>
+      <p>No <a href="https://sigrh.ifsc.edu.br/sigrh/public/home.jsf" target="_blank" rel="noopener">SIGRH</a>, siga <strong>Serviços → Documentos → Formulários → Requerimentos</strong>, escolha o auxílio, preencha o formulário e envie à CGP (<a href="mailto:cgp.lgs@ifsc.edu.br">cgp.lgs@ifsc.edu.br</a>) com os documentos exigidos.</p>
+      <ul>
+        <li><strong>Auxílio-transporte:</strong> custeio parcial do transporte coletivo entre a casa e o trabalho. O valor depende da remuneração e do gasto real com o deslocamento.</li>
+        <li><strong>Auxílio-alimentação:</strong> pago em dinheiro, com caráter indenizatório: não incorpora à remuneração e não tem contribuição previdenciária. É descontado nos dias com diária, exceto em fins de semana e feriados. Valor de referência: <strong>R$ 1.175,00</strong> (fev/2026).</li>
+        <li><strong>Assistência pré-escolar:</strong> paga mensalmente por filho ou dependente desde o nascimento até 5 anos, 11 meses e 29 dias.</li>
+        <li><strong>Auxílio-natalidade:</strong> parcela única, no valor do menor vencimento do serviço público federal, por nascimento de filho.</li>
+        <li><strong>Saúde suplementar:</strong> ressarcimento de parte do plano de saúde, proporcional ao número de beneficiários habilitados, a partir do mês do pedido. Todo ano, em período definido, é preciso entregar à CGP os comprovantes de pagamento do ano anterior (boletos com comprovantes ou declaração de quitação da operadora).</li>
+      </ul>
+      <p>Mais em <a href="https://www.ifsc.edu.br/web/portal-do-servidor/beneficios-legais" target="_blank" rel="noopener">Benefícios Legais</a>.</p>
+    </div></details>
+    <details><summary>Inclusão de dependentes</summary><div>
+      <p>É feita por requerimento à CGP, com a documentação exigida. Cadastre seus dependentes cedo: o cadastro é necessário para o auxílio-natalidade, a assistência pré-escolar, a saúde suplementar, o Imposto de Renda e a licença por motivo de doença em pessoa da família.</p>
+      <p>Podem ser dependentes (Portaria SRH/MPOG nº 1/2007): cônjuge ou companheiro(a), inclusive em união homoafetiva; ex-cônjuge com pensão alimentícia; filhos e enteados solteiros até 21 anos (ou inválidos); filhos e enteados de 21 a 24 anos que sejam estudantes e dependentes econômicos; e menor sob guarda ou tutela judicial.</p>
+    </div></details>
+    <details><summary>Previdência e aposentadoria</summary><div>
+      <ul>
+        <li><strong>Contribuição ao RPPS:</strong> 11% sobre a base de contribuição (vencimento, vantagens permanentes e adicionais individuais). Diárias, auxílio-alimentação, auxílio-transporte, auxílio-creche e abono de permanência ficam fora da base. Quem ocupa cargo em comissão ou função pode optar, pelo SouGov.br, por incluir essa parcela.</li>
+        <li><strong>Regras atuais:</strong> definidas pela Emenda Constitucional nº 103/2019, com regras de transição para quem já era servidor antes dela.</li>
+        <li><strong>Teto do RGPS:</strong> quem ingressou no serviço público federal a partir de <strong>1º/05/2013</strong> se aposenta limitado ao teto do RGPS (R$ 8.157,41, segundo o manual). Para receber mais, é preciso aderir à previdência complementar.</li>
+        <li><strong><a href="https://www.funpresp.com.br" target="_blank" rel="noopener">Funpresp-Exe</a>:</strong> fundo de previdência complementar dos servidores do Executivo federal. O <em>participante ativo normal</em> (sujeito ao teto e com base acima dele) conta com contrapartida da União; o <em>ativo alternativo</em> pode aderir nos demais casos. A adesão é feita direto com a Funpresp-Exe, e o site dela tem simulador.</li>
+      </ul>
+      <p><a href="https://www.ifsc.edu.br/web/portal-do-servidor/aposentadoria-e-pensao" target="_blank" rel="noopener">Aposentadoria e pensão no Portal do Servidor</a></p>
+    </div></details>
+    <details><summary>Diárias e passagens</summary><div>
+      <p>A diária indeniza alimentação, hospedagem e locomoção urbana em viagens eventuais a serviço. O motivo da viagem precisa ser aprovado pela chefia imediata, com registro por e-mail. O pedido é feito no SCDP com orientação do Departamento de Administração (<a href="mailto:dam.lgs@ifsc.edu.br">dam.lgs@ifsc.edu.br</a>). Após a viagem, preste contas em até <strong>5 dias</strong>, com comprovantes de participação e de deslocamento.</p>
+    </div></details>
     <details><summary>Licenças</summary><div>
       <ul>
         <li><strong>Gestante/adotante:</strong> 120 dias, prorrogáveis por mais 60 se solicitado até o fim do primeiro mês após o parto.</li>
@@ -455,7 +615,18 @@
       </ul>
       <p><a href="https://www.ifsc.edu.br/web/portal-do-servidor/afastamentos-e-licencas" target="_blank" rel="noopener">Afastamentos e licenças no Portal do Servidor</a></p>
     </div></details>
-    <details><summary>Atestados médicos</summary><div>Comunique a chefia imediata em até 24 horas do início da enfermidade e cadastre o atestado no SouGov.br em até cinco dias a partir do início do afastamento.</div></details>
+    <details><summary>Atestados, perícia e licença para tratamento de saúde</summary><div>
+      <ul>
+        <li><strong>Avise a chefia</strong> nas primeiras 24 horas do início da doença, em qualquer caso.</li>
+        <li><strong>Cadastre o atestado</strong> médico ou odontológico no <a href="https://sougov.sigepe.gov.br/sougov/" target="_blank" rel="noopener">SouGov.br</a> em até <strong>5 dias</strong> do início do afastamento. O atestado deve trazer identificação do paciente, período sugerido, CID e/ou diagnóstico, local, data, assinatura e registro do profissional. Quando for para acompanhar um dependente, ele fica em nome do servidor com o CID do dependente.</li>
+        <li><strong>Declaração de comparecimento</strong> (consulta ou exame) não é atestado: justifica só as horas da consulta, e a compensação fica a critério da chefia (art. 44 da Lei nº 8.112/1990).</li>
+        <li><strong>Perícia:</strong> o servidor efetivo só passa por perícia quando os afastamentos, próprios ou de dependente, somam <strong>15 dias ou mais em 12 meses</strong>, consecutivos ou não. O agendamento é feito no SouGov com a unidade SIASS; leve documentos, atestado, relatórios e exames. Em alguns casos a perícia pode ser domiciliar ou hospitalar.</li>
+      </ul>
+    </div></details>
+    <details><summary>Licença por motivo de doença em pessoa da família</summary><div>
+      <p>Para acompanhar cônjuge ou companheiro(a), pais, filhos, padrasto, madrasta, enteado ou dependente que viva às suas expensas e esteja no seu assentamento funcional. Por isso, cadastre o dependente na CGP com antecedência.</p>
+      <p>A cada 12 meses: até <strong>60 dias com remuneração</strong> e até <strong>90 dias sem remuneração</strong>, consecutivos ou não. Apresente o atestado em até 5 dias corridos; fora do prazo, sem justificativa, o período conta como falta.</p>
+    </div></details>
     <details><summary>Estágio probatório</summary><div>Os primeiros anos de exercício são de avaliação para aquisição de estabilidade. Assiduidade, disciplina, iniciativa, produtividade e responsabilidade são observadas. Pergunte à CGP como funcionam as avaliações periódicas no IFSC e acompanhe os prazos no <a href="https://dgp.ifsc.edu.br/" target="_blank" rel="noopener">Sistema DGP</a>.</div></details>
     <details><summary>Deveres do servidor</summary><div>
       <ul>
@@ -643,7 +814,8 @@
     <h3 class="titulo">Afastamentos e licenças para formação</h3>
     <details><summary>Licença para capacitação (TAEs e Docentes)</summary><div>
       <p>A cada 5 anos de efetivo exercício, o servidor pode usufruir de até 3 meses de licença remunerada para capacitação. No IFSC, a <a href="https://linkdigital.ifsc.edu.br/files/Resoluo_11.2019_alterada_em_20_03_2023.pdf" target="_blank" rel="noopener">Resolução nº 11/2019/CDP (com alterações)</a> prevê seu uso para cursos de curta duração e para a elaboração de TCC, monografia, dissertação, tese, livre-docência ou estágio pós-doutoral.</p>
-      <p>A licença deve estar prevista no Plano de Desenvolvimento de Pessoas (PDP) e ter o pedido feito com antecedência, com a anuência da chefia.</p>
+      <p>A licença deve estar prevista no Plano de Desenvolvimento de Pessoas (PDP) e ter o pedido feito com antecedência, com a anuência da chefia. O câmpus publica edital para classificar os interessados conforme as vagas. A classificação não garante a licença: quem autoriza o período é a chefia imediata. Classificado, o servidor protocola o processo na CGP, com o formulário do SIGRH.</p>
+      <p><strong>Atenção:</strong> depois de usar a licença para capacitação, é preciso esperar <strong>2 anos</strong> para pedir afastamento para pós-graduação (Lei nº 8.112/1990).</p>
     </div></details>
     <details><summary>Afastamento integral para pós-graduação — Docentes</summary><div>
       <p>A Lei nº 12.772/2012 (art. 30) permite afastar docentes para mestrado, doutorado ou pós-doutorado independentemente do tempo no cargo. No IFSC, a classificação para afastamento <strong>com professor substituto</strong> é feita por editais anuais da DGP/PROPPI (ex.: Edital 01/2026/DGP/PROPPI), publicados em <a href="https://www.ifsc.edu.br/web/portal-do-servidor/oportunidades/afastamento-pos" target="_blank" rel="noopener">Oportunidades → Pós-graduação</a>.</p>
@@ -835,7 +1007,7 @@
 
     <div class="grupo-titulo">Para começar</div>
     <div class="docs">
-      <a href="https://www.ifsc.edu.br/documents/d/asset-library-18564076/programa-de-ambientacao-de-novos-servidores-pdf" target="_blank" rel="noopener"><span class="ic pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></span><span><strong>Programa de Ambientação de Novos Servidores</strong><small>IFSC · etapas e cargas horárias</small></span></a>
+      <a href="https://www.ifsc.edu.br/documents/d/asset-library-18564076/programa-de-ambientacao-de-novos-servidores-pdf" target="_blank" rel="noopener"><span class="ic pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></span><span><strong>Manual do Servidor (ed. Câmpus Araranguá)</strong><small>Carreiras, benefícios, férias, saúde, previdência · 45 p.</small></span></a>
       <a href="https://www.gov.br/gestao/pt-br/central-de-conteudo/publicacoes/guias/guia_novos_servidores.pdf" target="_blank" rel="noopener"><span class="ic pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></span><span><strong>Guia de Novos Servidores</strong><small>Ministério da Gestão · governo federal</small></span></a>
       <a href="https://ifsc.edu.br/documents/d/documentos-norteadores/regimento_geral_do_ifsc_alterado_em_11_dezembro_2023-pdf" target="_blank" rel="noopener"><span class="ic pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></span><span><strong>Regimento Geral do IFSC</strong><small>Estrutura e funcionamento · alterado em dez/2023</small></span></a>
       <a href="https://www.ifsc.edu.br/web/campus-lages/documentos-norteadores" target="_blank" rel="noopener"><span class="ic"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></span><span><strong>Documentos norteadores do câmpus</strong><small>PPCs, regulamentos e planos de Lages</small></span></a>
@@ -863,6 +1035,8 @@
       <a href="https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11091.htm" target="_blank" rel="noopener"><span class="ic lei"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span><span><strong>Lei nº 11.091/2005</strong><small>Carreira PCCTAE</small></span></a>
       <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12772.htm" target="_blank" rel="noopener"><span class="ic lei"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span><span><strong>Lei nº 12.772/2012</strong><small>Carreira docente EBTT</small></span></a>
       <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12863.htm" target="_blank" rel="noopener"><span class="ic lei"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span><span><strong>Lei nº 12.863/2013</strong><small>Altera a carreira EBTT (RSC)</small></span></a>
+      <a href="https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2025/Lei/L15141.htm" target="_blank" rel="noopener"><span class="ic lei"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span><span><strong>Lei nº 15.141/2025</strong><small>Reestruturação das carreiras docente e TAE</small></span></a>
+      <a href="https://www.planalto.gov.br/ccivil_03/leis/l8745cons.htm" target="_blank" rel="noopener"><span class="ic lei"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span><span><strong>Lei nº 8.745/1993</strong><small>Contratação temporária (professor substituto)</small></span></a>
       <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener"><span class="ic lei"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span><span><strong>Lei nº 13.709/2018 (LGPD)</strong><small>Proteção de dados pessoais</small></span></a>
     </div>
   </div>
@@ -934,6 +1108,10 @@
       <div><dt>EPT</dt><dd>Educação Profissional e Tecnológica</dd></div>
       <div><dt>ENAP</dt><dd>Escola Nacional de Administração Pública</dd></div>
       <div><dt>AEE</dt><dd>Atendimento Educacional Especializado</dd></div>
+      <div><dt>SIASS</dt><dd>Subsistema Integrado de Atenção à Saúde do Servidor (perícias)</dd></div>
+      <div><dt>RPPS / RGPS</dt><dd>Regime Próprio de Previdência Social (servidores) / Regime Geral (INSS)</dd></div>
+      <div><dt>Funpresp-Exe</dt><dd>Fundação de Previdência Complementar do Servidor Público Federal do Poder Executivo</dd></div>
+      <div><dt>SETEC</dt><dd>Secretaria de Educação Profissional e Tecnológica do MEC</dd></div>
       <div><dt>LGPD</dt><dd>Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018)</dd></div>
     </dl>
     <p class="vazio" id="glos-vazio">Nenhum termo encontrado.</p>
@@ -1040,15 +1218,39 @@
   });
 
   // Destaca a seção atual na navegação
-  var links = {};
-  document.querySelectorAll('.links a').forEach(function(a){ links[a.getAttribute('href').slice(1)] = a; });
+  var links = {}, menu = document.getElementById('menu'), menuBtn = document.getElementById('menu-btn');
+  document.querySelectorAll('.sub-menu a').forEach(function(a){ links[a.getAttribute('href').slice(1)] = a; });
+
+  function fecharMenu(){
+    menu.classList.remove('aberto'); menuBtn.setAttribute('aria-expanded','false');
+    document.querySelectorAll('.grp.aberto').forEach(function(g){ g.classList.remove('aberto'); });
+    if (document.activeElement && menu.contains(document.activeElement)) document.activeElement.blur();
+  }
+  menuBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var abrir = !menu.classList.contains('aberto');
+    menu.classList.toggle('aberto', abrir); menuBtn.setAttribute('aria-expanded', abrir);
+  });
+  document.querySelectorAll('.grp-btn').forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      var g = b.parentNode, abrir = !g.classList.contains('aberto');
+      document.querySelectorAll('.grp.aberto').forEach(function(x){ x.classList.remove('aberto'); });
+      g.classList.toggle('aberto', abrir);
+    });
+  });
+  Object.keys(links).forEach(function(k){ links[k].addEventListener('click', fecharMenu); });
+  document.addEventListener('click', function(e){ if (!menu.contains(e.target)) fecharMenu(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') fecharMenu(); });
+
   if ('IntersectionObserver' in window) {
     var obs = new IntersectionObserver(function(es){
       es.forEach(function(en){
         if (en.isIntersecting && links[en.target.id]) {
           Object.keys(links).forEach(function(k){ links[k].classList.remove('ativo'); });
+          document.querySelectorAll('.grp.ativo').forEach(function(g){ g.classList.remove('ativo'); });
           var a = links[en.target.id]; a.classList.add('ativo');
-          a.scrollIntoView({block:'nearest', inline:'nearest'});
+          a.closest('.grp').classList.add('ativo');
         }
       });
     }, {rootMargin:'-45% 0px -50% 0px'});
