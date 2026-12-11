@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bem-vindo(a) ao IFSC Câmpus Lages — Guia de Ambientação</title>
+<meta name="description" content="Guia de ambientação para novos servidores (TAEs e docentes) do IFSC Câmpus Lages: checklist, sistemas, contatos, normas e documentos.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+  :root{
+    --verde:#2f9e41; --verde-esc:#1d6b2b; --verde-claro:#e8f5ea; --verde-medio:#cfe9d4;
+    --verm:#cd191e; --tinta:#1c2421; --cinza:#5b6660; --linha:#dfe5e1;
+    --fundo:#f5f8f5; --card:#fff; --raio:14px;
+    --azul:#3d73d1; --laranja:#e08a1e;
+    --sombra:0 1px 2px rgba(16,40,22,.05),0 6px 18px rgba(16,40,22,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--tinta);background:var(--fundo);line-height:1.6}
+  a{color:var(--verde-esc);text-underline-offset:2px}
+  a:hover{color:var(--verde)}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  .sr{position:absolute;left:-9999px}
+  .pular{position:absolute;left:-9999px;top:8px;background:#fff;padding:8px 12px;border-radius:8px;z-index:99}
+  .pular:focus{left:8px}
+  :focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+
+  /* Navegação */
+  nav.topo{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+  nav.topo .wrap{display:flex;align-items:center;gap:6px;height:60px}
+  nav.topo .marca{font-weight:700;color:var(--verde-esc);display:flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap;margin-right:12px}
+  nav.topo .marca .logo{width:30px;height:30px;border-radius:8px;background:var(--verde);color:#fff;display:grid;place-items:center;font-size:.9rem}
+  nav.topo .marca .logo i{color:#fff}
+  .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin;flex:1}
+  .links a{text-decoration:none;color:var(--cinza);font-size:.86rem;padding:6px 10px;border-radius:8px;white-space:nowrap}
+  .links a:hover{background:var(--verde-claro);color:var(--verde-esc)}
+  .links a.ativo{background:var(--verde);color:#fff}
+
+  /* Topo */
+  header.hero{background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.14),transparent 40%),linear-gradient(135deg,var(--verde-esc),var(--verde));color:#fff;padding:64px 0 0;overflow:hidden}
+  .hero-grade{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:center}
+  @media(max-width:860px){.hero-grade{grid-template-columns:1fr}}
+  .hero h1{font-size:clamp(2rem,4.5vw,3.1rem);line-height:1.12;margin:0 0 14px}
+  .hero p{max-width:620px;font-size:1.1rem;opacity:.95;margin:0 0 24px}
+  .pill{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:4px 12px;border-radius:99px;font-size:.85rem;margin-bottom:18px}
+  .botoes{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;gap:8px;align-items:center;padding:11px 20px;border-radius:10px;font-weight:600;text-decoration:none;transition:transform .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.claro{background:#fff;color:var(--verde-esc)}
+  .btn.borda{border:1.5px solid #fff;color:#fff}
+  .btn.borda:hover{color:#fff;background:rgba(255,255,255,.1)}
+  .rapido{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:18px}
+  .rapido h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px;opacity:.9}
+  .rapido-grade{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .rapido a{display:flex;gap:10px;align-items:center;background:#fff;color:var(--tinta);text-decoration:none;padding:10px 12px;border-radius:10px;font-size:.9rem;font-weight:600;transition:transform .15s}
+  .rapido a:hover{transform:translateY(-2px);color:var(--verde-esc)}
+  .rapido a small{display:block;font-weight:400;color:var(--cinza);font-size:.75rem;line-height:1.2}
+  .numeros{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.2);margin-top:48px;border-radius:14px 14px 0 0;overflow:hidden}
+  @media(max-width:700px){.numeros{grid-template-columns:repeat(2,1fr)}}
+  .numeros div{background:rgba(0,0,0,.12);padding:16px 18px}
+  .numeros b{display:block;font-size:1.6rem;line-height:1.1}
+  .numeros span{font-size:.85rem;opacity:.9}
+
+  section{padding:64px 0;border-bottom:1px solid var(--linha)}
+  section:nth-of-type(even){background:#fff}
+  section h2{font-size:1.8rem;margin:0 0 6px;line-height:1.2}
+  .sub{color:var(--cinza);margin:0 0 28px;max-width:760px}
+  h3.titulo{margin:36px 0 14px;font-size:1.2rem}
+
+  /* Checklist */
+  .abas{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+  .aba{border:1.5px solid var(--linha);background:#fff;padding:8px 16px;border-radius:99px;cursor:pointer;font:inherit;font-weight:600;color:var(--cinza)}
+  .aba[aria-selected="true"]{background:var(--verde);border-color:var(--verde);color:#fff}
+  .progresso{display:flex;align-items:center;gap:12px;margin-bottom:18px;background:#fff;border:1px solid var(--linha);border-radius:12px;padding:12px 16px}
+  .barra{flex:1;height:10px;background:var(--linha);border-radius:99px;overflow:hidden}
+  .barra span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--verde),#5cc26d);transition:width .3s}
+  .fases{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;align-items:start}
+  .fase{background:var(--card);border:1px solid var(--linha);border-radius:var(--raio);padding:18px 22px;box-shadow:var(--sombra)}
+  .fase h3{margin:0 0 8px;font-size:1.05rem;color:var(--verde-esc);display:flex;justify-content:space-between;align-items:center}
+  .fase h3 .cont{font-size:.78rem;color:var(--cinza);font-weight:600;background:var(--verde-claro);padding:2px 8px;border-radius:99px}
+  .item{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--linha)}
+  .item:first-of-type{border-top:0}
+  .item input{margin-top:5px;width:18px;height:18px;accent-color:var(--verde);flex:none}
+  .item label{cursor:pointer}
+  .item input:checked + label{color:var(--cinza);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
+  .item small{display:block;color:var(--cinza)}
+  .tag{font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:6px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+  .tag.tae{background:#e6f0ff;color:#1f4fa3}
+  .tag.doc{background:#fff0e0;color:#9a4b00}
+  .tag.pdf{background:#fde8e8;color:#a31a1a}
+  .tag.web{background:var(--verde-claro);color:var(--verde-esc)}
+  .item.oculto{display:none}
+  .limpar{background:none;border:0;color:var(--cinza);text-decoration:underline;cursor:pointer;font:inherit;font-size:.9rem}
+
+  /* Linha do tempo */
+  .tempo{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;counter-reset:e}
+  .etapa{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:18px;position:relative;box-shadow:var(--sombra)}
+  .etapa .n{width:34px;height:34px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:10px}
+  .etapa h4{margin:0 0 4px;font-size:1rem}
+  .etapa .ch{font-size:.85rem;color:var(--cinza)}
+  .nota{background:var(--verde-claro);border-left:4px solid var(--verde);padding:12px 16px;border-radius:8px;margin-top:18px;font-size:.95rem}
+  .nota.alerta{background:#fff7e6;border-left-color:var(--laranja)}
+
+  /* Cartões */
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .sis{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:18px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s,border-color .15s;display:block}
+  a.sis:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.08);border-color:var(--verde-medio);color:inherit}
+  .sis strong{display:block;color:var(--verde-esc);font-size:1.05rem;margin-bottom:2px}
+  .sis span{font-size:.9rem;color:var(--cinza)}
+  .sis em{display:block;font-style:normal;font-size:.78rem;margin-top:8px;color:var(--verde);word-break:break-all}
+  .grupo-titulo{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--cinza);margin:26px 0 10px;font-weight:700}
+
+  /* Carreiras */
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.duas{grid-template-columns:1fr}}
+  .carreira{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:22px;border-top:5px solid var(--verde);box-shadow:var(--sombra)}
+  .carreira.doc{border-top-color:var(--laranja)}
+  .carreira.tae{border-top-color:var(--azul)}
+  .carreira h3{margin-top:0}
+  .carreira ul{padding-left:18px;margin:0}
+  .carreira li{margin-bottom:6px}
+  .carreira .refs{margin:14px 0 0;font-size:.9rem;display:flex;gap:6px 14px;flex-wrap:wrap}
+
+  /* Acordeões */
+  details{background:#fff;border:1px solid var(--linha);border-radius:12px;margin-bottom:10px;padding:0 18px}
+  section:nth-of-type(even) details{background:var(--fundo)}
+  summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--verde);font-size:1.3rem;line-height:1}
+  details[open] summary::after{content:"–"}
+  details > div{padding-bottom:14px;color:#333}
+
+  /* Câmpus */
+  .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .bloco{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:18px}
+  section:nth-of-type(even) .bloco{background:var(--fundo)}
+  .bloco h4{margin:0 0 6px;color:var(--verde-esc)}
+  .cursos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .cursos .bloco ul{list-style:none;padding:0;margin:0}
+  .cursos .bloco li{padding:4px 0;border-top:1px dashed var(--linha);font-size:.93rem}
+  .cursos .bloco li:first-child{border-top:0}
+  .cursos .bloco a{text-decoration:none}
+  .cursos .bloco a:hover{text-decoration:underline}
+
+  /* Tabelas */
+  .tabela-wrap{overflow-x:auto;border:1px solid var(--linha);border-radius:var(--raio);background:#fff}
+  table{border-collapse:collapse;width:100%;font-size:.92rem}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--linha);vertical-align:top}
+  th{background:var(--verde-claro);color:var(--verde-esc);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:#fafcfa}
+  td .resp{display:block;color:var(--cinza);font-size:.82rem}
+  td a{white-space:nowrap}
+  .destaque td:first-child{border-left:4px solid var(--verde)}
+
+  /* Glossário / busca */
+  .busca{width:100%;max-width:420px;padding:11px 14px;border:1.5px solid var(--linha);border-radius:10px;font:inherit;margin-bottom:16px;background:#fff}
+  dl.glos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:0}
+  dl.glos div{background:#fff;border:1px solid var(--linha);border-radius:10px;padding:12px 14px}
+  section:nth-of-type(even) dl.glos div{background:var(--fundo)}
+  dl.glos dt{font-weight:700;color:var(--verde-esc)}
+  dl.glos dd{margin:0;font-size:.92rem;color:var(--cinza)}
+  .vazio{display:none;color:var(--cinza);font-style:italic}
+
+  /* Documentos */
+  .docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+  .docs a{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--linha);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+  section:nth-of-type(even) .docs a{background:var(--fundo)}
+  .docs a:hover{border-color:var(--verde);box-shadow:var(--sombra);color:inherit}
+  .docs .ic{flex:none;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;background:var(--verde-claro)}
+  .docs .ic.pdf{background:#fde8e8}.docs .ic.pdf i{color:#c62828}
+  .docs .ic.lei{background:#e6f0ff}.docs .ic.lei i{color:#1f4fa3}
+  .docs strong{display:block;font-size:.95rem}
+  .docs small{color:var(--cinza);font-size:.82rem}
+
+  .fa-solid,.fa-regular,.fa-brands{color:var(--verde)}
+  .hero .fa-solid,.btn .fa-solid,.aba[aria-selected="true"] .fa-solid,.links a.ativo .fa-solid{color:inherit}
+  .rapido a .fa-solid{color:var(--verde);width:1.2em;font-size:1.1rem}
+  h2 > .fa-solid{font-size:.85em;margin-right:6px}
+  .sis strong .fa-solid{width:1.3em}
+  .ext{font-size:.72em;margin-left:4px;color:inherit;opacity:.8}
+
+  .subir{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:0;background:var(--verde);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.2);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+  .subir.on{opacity:1;pointer-events:auto}
+  .subir i{color:#fff}
+
+  footer{padding:40px 0 60px;color:#cfe0d3;font-size:.9rem;background:#14261a}
+  footer a{color:#9fe0ab}
+  footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
+  @media(max-width:760px){footer .cols{grid-template-columns:1fr}}
+  footer h4{color:#fff;margin:0 0 8px}
+  footer ul{list-style:none;padding:0;margin:0}
+  footer li{margin-bottom:4px}
+
+  @media print{
+    nav.topo,.abas,.limpar,.botoes,.rapido,.subir,.busca{display:none}
+    header.hero{color:#000;background:none;padding:20px 0}
+    .numeros{display:none}
+    section{padding:20px 0;background:none!important}
+    details{break-inside:avoid}details > div{display:block}
+    a{color:#000}
+  }
+</style>
+</head>
+<body>
+<a class="pular" href="#checklist">Pular para o conteúdo</a>
+
+<nav class="topo" aria-label="Seções">
+  <div class="wrap">
+    <a class="marca" href="#"><span class="logo"><i class="fa-solid fa-compass" aria-hidden="true"></i></span> Ambientação · Lages</a>
+    <div class="links">
+      <a href="#checklist">Checklist</a>
+      <a href="#programa">Programa</a>
+      <a href="#sistemas">Sistemas</a>
+      <a href="#portal">Portal do Servidor</a>
+      <a href="#carreiras">Carreiras</a>
+      <a href="#direitos">Direitos</a>
+      <a href="#rdp">RDP</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#psad">PSAD/RSAD</a>
+      <a href="#desenvolvimento">RSC e afastamentos</a>
+      <a href="#comissoes">Comissões</a>
+      <a href="#campus">O câmpus</a>
+      <a href="#contatos">Contatos</a>
+      <a href="#documentos">Documentos</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#glossario">Glossário</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grade">
+      <div>
+        <span class="pill"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Guia para novos servidores · TAEs e Docentes</span>
+        <h1>Seja bem-vindo(a) ao<br>IFSC Câmpus Lages</h1>
+        <p>Um roteiro prático para os seus primeiros dias: o que fazer, quais sistemas acessar, a quem procurar e como funciona a vida funcional no Instituto Federal de Santa Catarina.</p>
+        <div class="botoes">
+          <a class="btn claro" href="#checklist"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Começar pelo checklist</a>
+          <a class="btn borda" href="#contatos"><i class="fa-solid fa-address-book" aria-hidden="true"></i> Contatos dos setores</a>
+        </div>
+      </div>
+      <aside class="rapido" aria-label="Acesso rápido">
+        <h2>Acesso rápido</h2>
+        <div class="rapido-grade">
+          <a href="https://sigrh.ifsc.edu.br/sigrh/public/home.jsf" target="_blank" rel="noopener"><i class="fa-solid fa-id-card" aria-hidden="true"></i><span>SIGRH<small>vida funcional</small></span></a>
+          <a href="https://sougov.sigepe.gov.br/sougov/" target="_blank" rel="noopener"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i><span>SouGov.br<small>contracheque, férias</small></span></a>
+          <a href="https://sigaa.ifsc.edu.br/sigaa/public/home.jsf" target="_blank" rel="noopener"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i><span>SIGAA<small>acadêmico e projetos</small></span></a>
+          <a href="https://sipac.ifsc.edu.br/sipac/" target="_blank" rel="noopener"><i class="fa-solid fa-folder-open" aria-hidden="true"></i><span>SIPAC<small>processos</small></span></a>
+          <a href="https://www.ifsc.edu.br/web/portal-do-servidor/inicio" target="_blank" rel="noopener"><i class="fa-solid fa-house-user" aria-hidden="true"></i><span>Portal do Servidor<small>normas e serviços</small></span></a>
+          <a href="mailto:cgp.lgs@ifsc.edu.br"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>Falar com a CGP<small>cgp.lgs@ifsc.edu.br</small></span></a>
+        </div>
+      </aside>
+    </div>
+    <div class="numeros" aria-label="O câmpus em números">
+      <div><b>3</b><span>bacharelados</span></div>
+      <div><b>13</b><span>cursos técnicos</span></div>
+      <div><b>6</b><span>especializações</span></div>
+      <div><b>(49) 3221-4200</b><span>telefone geral</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- CHECKLIST -->
+<section id="checklist">
+  <div class="wrap">
+    <h2><i class="fa-solid fa-list-check" aria-hidden="true"></i> Seu checklist de chegada</h2>
+    <p class="sub">Marque cada item conforme for concluindo. O progresso fica salvo neste navegador. Escolha seu cargo para ver só o que se aplica a você.</p>
+
+    <div class="abas" role="tablist">
+      <button class="aba" role="tab" aria-selected="true" data-filtro="todos"><i class="fa-solid fa-users" aria-hidden="true"></i> Todos</button>
+      <button class="aba" role="tab" aria-selected="false" data-filtro="tae"><i class="fa-solid fa-user-gear" aria-hidden="true"></i> Sou TAE</button>
+      <button class="aba" role="tab" aria-selected="false" data-filtro="doc"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> Sou Docente</button>
+    </div>
+
+    <div class="progresso">
+      <div class="barra" role="progressbar" aria-label="Progresso do checklist" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barra-wrap"><span id="barra"></span></div>
+      <strong id="pct">0%</strong>
+      <button class="limpar" id="limpar"><i class="fa-solid fa-eraser" aria-hidden="true"></i> limpar</button>
+    </div>
+
+    <div class="fases">
+    <div class="fase">
+      <h3>Antes e no dia da posse <span class="cont"></span></h3>
+      <div class="item"><input type="checkbox" id="c1"><label for="c1">Entregar a documentação de posse à Coordenadoria de Gestão de Pessoas (CGP)<small>Confira com a CGP (<a href="mailto:cgp.lgs@ifsc.edu.br">cgp.lgs@ifsc.edu.br</a> · 3221-4211) a lista de documentos e a data do exercício.</small></label></div>
+      <div class="item"><input type="checkbox" id="c2"><label for="c2">Assinar o termo de posse e entrar em exercício<small>A data de exercício marca o início do estágio probatório e da contagem para férias.</small></label></div>
+      <div class="item"><input type="checkbox" id="c3"><label for="c3">Conhecer sua chefia imediata e sua lotação (setor/coordenadoria)<small>Veja o <a href="https://www.ifsc.edu.br/web/campus-lages/estrutura-organizacional" target="_blank" rel="noopener">organograma do câmpus</a>.</small></label></div>
+      <div class="item"><input type="checkbox" id="c25"><label for="c25">Ler o <a href="https://www.gov.br/gestao/pt-br/central-de-conteudo/publicacoes/guias/guia_novos_servidores.pdf" target="_blank" rel="noopener">Guia de Novos Servidores</a> do governo federal <span class="tag pdf">PDF</span></label></div>
+    </div>
+
+    <div class="fase">
+      <h3>Primeira semana <span class="cont"></span></h3>
+      <div class="item"><input type="checkbox" id="c4"><label for="c4">Ativar o e-mail institucional (@ifsc.edu.br) e passar a lê-lo diariamente<small>Convocações e orientações chegam por ele. Use também o Google Chat institucional.</small></label></div>
+      <div class="item"><input type="checkbox" id="c5"><label for="c5">Obter login e senha dos sistemas SIG (SIGRH, SIPAC, SIGAA)<small>Problemas de acesso: suporte de TI (<a href="mailto:suporte.ti.lgs@ifsc.edu.br">suporte.ti.lgs@ifsc.edu.br</a> · 3221-4221).</small></label></div>
+      <div class="item"><input type="checkbox" id="c6"><label for="c6">Instalar e acessar o <a href="https://sougov.sigepe.gov.br/sougov/" target="_blank" rel="noopener">SouGov.br</a><small>Dados cadastrais, contracheque, férias, atestados.</small></label></div>
+      <div class="item"><input type="checkbox" id="c7"><label for="c7">Participar do Acolhimento no Câmpus (Etapa 1)</label></div>
+      <div class="item"><input type="checkbox" id="c8"><label for="c8">Fazer um tour pelo câmpus: salas, laboratórios, biblioteca, setores de atendimento</label></div>
+      <div class="item"><input type="checkbox" id="c9"><label for="c9">Cadastrar-se na <a href="https://www.ifsc.edu.br/web/campus-lages/bibliotecas" target="_blank" rel="noopener">biblioteca do câmpus</a><small><a href="mailto:bib.lgs@ifsc.edu.br">bib.lgs@ifsc.edu.br</a> · 3221-4240</small></label></div>
+      <div class="item"><input type="checkbox" id="c10"><label for="c10">Verificar com a CGP benefícios a requerer (auxílio-transporte, pré-escolar, saúde suplementar) pelo SIGRH<small>Veja <a href="https://www.ifsc.edu.br/web/portal-do-servidor/beneficios-legais" target="_blank" rel="noopener">Benefícios Legais</a> no Portal do Servidor.</small></label></div>
+    </div>
+
+    <div class="fase">
+      <h3>Primeiro mês <span class="cont"></span></h3>
+      <div class="item"><input type="checkbox" id="c11"><label for="c11">Inscrever-se no curso EaD “Ambientação dos Servidores na Rede Federal de EPT” (<a href="https://moodle.ifsc.edu.br/" target="_blank" rel="noopener">Moodle</a>)</label></div>
+      <div class="item"><input type="checkbox" id="c12"><label for="c12">Concluir o Programa de Desenvolvimento Inicial (PDI), se ingressou no serviço público federal a partir de 07/02/2025</label></div>
+      <div class="item"><input type="checkbox" id="c13"><label for="c13">Ler o <a href="https://www.planalto.gov.br/ccivil_03/decreto/d1171.htm" target="_blank" rel="noopener">Código de Ética</a> (Decreto nº 1.171/1994) e a <a href="https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm" target="_blank" rel="noopener">Lei nº 8.112/1990</a></label></div>
+      <div class="item"><input type="checkbox" id="c14"><label for="c14">Entender como funciona o estágio probatório e as avaliações<small>Veja <a href="https://www.ifsc.edu.br/web/portal-do-servidor/ambientacao-capacitacao-e-avaliacao-de-desempenho1" target="_blank" rel="noopener">Ambientação, Capacitação e Avaliação de Desempenho</a>.</small></label></div>
+      <div class="item"><input type="checkbox" id="c26"><label for="c26">Conhecer o calendário acadêmico do câmpus<small><a href="https://www.ifsc.edu.br/web/campus-lages/calendario-academico" target="_blank" rel="noopener">Calendário acadêmico — Lages</a></small></label></div>
+      <div class="item" data-perfil="tae"><input type="checkbox" id="c15"><label for="c15">Combinar com a chefia o horário de trabalho e o registro de frequência <span class="tag tae">TAE</span></label></div>
+      <div class="item" data-perfil="tae"><input type="checkbox" id="c16"><label for="c16">Verificar a adesão do setor ao Programa de Gestão e Desempenho (PGD) e o uso do <a href="https://petrvs.ifsc.edu.br/#/login" target="_blank" rel="noopener">PETRVS</a> <span class="tag tae">TAE</span><small>Comitê local: <a href="mailto:pgd.lgs@ifsc.edu.br">pgd.lgs@ifsc.edu.br</a> · <a href="https://www.ifsc.edu.br/web/portal-do-servidor/lages/pgd" target="_blank" rel="noopener">PGD Câmpus Lages</a></small></label></div>
+      <div class="item" data-perfil="tae"><input type="checkbox" id="c17"><label for="c17">Enviar títulos para Incentivo à Qualificação e planejar a progressão por capacitação <span class="tag tae">TAE</span><small>Cursos gratuitos: <a href="https://www.escolavirtual.gov.br" target="_blank" rel="noopener">Escola Virtual.Gov (ENAP)</a>.</small></label></div>
+      <div class="item" data-perfil="doc"><input type="checkbox" id="c18"><label for="c18">Conhecer o calendário acadêmico e as unidades curriculares que vai assumir <span class="tag doc">Docente</span><small>Confira o <a href="https://www.ifsc.edu.br/web/campus-lages/horario-dos-professores" target="_blank" rel="noopener">horário dos professores</a>.</small></label></div>
+      <div class="item" data-perfil="doc"><input type="checkbox" id="c19"><label for="c19">Conversar com a coordenação de curso e a Coordenadoria Pedagógica sobre planos de ensino e PPCs <span class="tag doc">Docente</span><small>Coord. Pedagógica: <a href="mailto:npe.lgs@ifsc.edu.br">npe.lgs@ifsc.edu.br</a> · 3221-4270</small></label></div>
+      <div class="item" data-perfil="doc"><input type="checkbox" id="c20"><label for="c20">Aprender a usar o diário de classe e as turmas virtuais no SIGAA <span class="tag doc">Docente</span><small>O diário é preenchido a cada aula (RDP, art. 17).</small></label></div>
+      <div class="item" data-perfil="doc"><input type="checkbox" id="c23"><label for="c23">Ler o <a href="https://ifsc.edu.br/documents/35989/1686355/RDP+2018/4b801ee9-8356-45c5-be50-6366d9f4e2c3" target="_blank" rel="noopener">Regulamento Didático-Pedagógico (RDP)</a> e disponibilizar o plano de ensino até a 2ª semana de aula <span class="tag doc">Docente</span><small>Veja o resumo na seção <a href="#rdp">RDP</a>.</small></label></div>
+      <div class="item"><input type="checkbox" id="c24"><label for="c24">Conhecer o fluxo de cadastro de projetos de ensino, pesquisa e extensão no SIGAA<small>Veja a seção <a href="#projetos">Projetos</a>.</small></label></div>
+      <div class="item" data-perfil="doc"><input type="checkbox" id="c21"><label for="c21">Preencher o <a href="https://psad.ifsc.edu.br" target="_blank" rel="noopener">PSAD</a> do semestre, combinado com a chefia, e ler a <a href="https://ifsc.edu.br/documents/d/noticias/resolucao_consup_40_2023_ch_docente" target="_blank" rel="noopener">Resolução CONSUP nº 40/2023</a> <span class="tag doc">Docente</span><small>Ao fim do semestre, preencha o RSAD. Veja a seção <a href="#psad">PSAD e RSAD</a>.</small></label></div>
+      <div class="item" data-perfil="doc"><input type="checkbox" id="c22"><label for="c22">Enviar titulação para Retribuição por Titulação (RT) e conhecer o RSC <span class="tag doc">Docente</span></label></div>
+      <div class="item" data-perfil="doc"><input type="checkbox" id="c27"><label for="c27">Atualizar o <a href="https://lattes.cnpq.br" target="_blank" rel="noopener">Currículo Lattes</a> <span class="tag doc">Docente</span></label></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMA -->
+<section id="programa">
+  <div class="wrap">
+    <h2><i class="fa-solid fa-route" aria-hidden="true"></i> Programa de Ambientação de Novos Servidores</h2>
+    <p class="sub">O IFSC tem um programa institucional para recepcionar, acolher, integrar e capacitar quem chega. As etapas podem acontecer ao mesmo tempo.</p>
+    <div class="tempo">
+      <div class="etapa"><div class="n">1</div><h4>Acolhimento no Câmpus</h4><div class="ch">4h · presencial</div></div>
+      <div class="etapa"><div class="n">2</div><h4>Ambientação no Câmpus</h4><div class="ch">8h · presencial</div></div>
+      <div class="etapa"><div class="n">3</div><h4>Ambientação Setorial (Docentes e TAEs)</h4><div class="ch">40h · presencial</div></div>
+      <div class="etapa"><div class="n">4</div><h4>Conhecendo a Reitoria</h4><div class="ch">8h · presencial, conforme cronograma institucional</div></div>
+      <div class="etapa"><div class="n">5</div><h4>Curso: Ambientação na Rede Federal de EPT</h4><div class="ch">20h · EaD (Moodle)</div></div>
+      <div class="etapa"><div class="n">6</div><h4>Programa de Desenvolvimento Inicial (PDI)</h4><div class="ch">obrigatório para ingressos a partir de 07/02/2025 (Decreto nº 12.374/2025)</div></div>
+    </div>
+    <p class="nota"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> A chave de inscrição do curso EaD e o cronograma das etapas no câmpus são informados pela CGP (<a href="mailto:cgp.lgs@ifsc.edu.br">cgp.lgs@ifsc.edu.br</a> · (49) 3221-4211). Documento de referência: <a href="https://www.ifsc.edu.br/documents/d/asset-library-18564076/programa-de-ambientacao-de-novos-servidores-pdf" target="_blank" rel="noopener">Programa de Ambientação de Novos Servidores</a> <span class="tag pdf">PDF</span></p>
+  </div>
+</section>
+
+<!-- SISTEMAS -->
+<section id="sistemas">
+  <div class="wrap">
+    <h2><i class="fa-solid fa-link" aria-hidden="true"></i> Sistemas e links essenciais</h2>
+    <p class="sub">Salve estes links nos favoritos. A maior parte da vida funcional e acadêmica acontece neles.</p>
+
+    <div class="grupo-titulo">Vida funcional</div>
+    <div class="grade">
+      <a class="sis" href="https://sigrh.ifsc.edu.br/sigrh/public/home.jsf" target="_blank" rel="noopener"><strong><i class="fa-solid fa-id-card" aria-hidden="true"></i> SIGRH</strong><span>Requerimentos, declarações, benefícios e formulários da vida funcional.</span><em>sigrh.ifsc.edu.br<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></em></a>
+      <a class="sis" href="https://sougov.sigepe.gov.br/sougov/" target="_blank" rel="noopener"><strong><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> SouGov.br</strong><span>Contracheque, dados cadastrais, férias, afastamentos e atestados. Também há app para celular.</span><em>sougov.sigepe.gov.br<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></em></a>
+      <a class="sis" href="https://dgp.ifsc.edu.br/" target="_blank" rel="noopener"><strong><i class="fa-solid fa-users-gear" aria-hidden="true"></i> Sistema DGP</strong><span>Sistema da Diretoria de Gestão de Pessoas (processos e avaliações institucionais).</span><em>dgp.ifsc.edu.br<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></em></a>
+      <a class="sis" href="https://petrvs.ifsc.edu.br/#/login" target="_blank" rel="noopener"><strong><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> PETRVS (PGD)</strong><span>Planos de trabalho e entregas do Programa de Gestão e Desempenho, para quem participa.</span><em>petrvs.ifsc.edu.br<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></em></a>
+    </div>
+
+    <div class="grupo-titulo">Administrativo e acadêmico</div>
+    <div class="grade">
+      <a class="sis" href="https://sig.ifsc.edu.br" target="_blank" rel="noopener"><strong><i class="fa-solid fa-layer-group" aria-hidden="true"></i> SIG IFSC</strong><span>Porta de entrada para SIGRH, SIPAC e SIGAA.</span><em>sig.ifsc.edu.br<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></em></a>
+      <a class="sis" href="https://sipac.ifsc.edu.br/sipac/" target="_blank" rel="noopener"><strong><i class="fa-solid fa-folder-open" aria-hidden="true"></i> SIPAC</strong><span>Processos eletrônicos, memorandos, protocolo, requisições e documentos.</span><em>sipac.ifsc.edu.br<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></em></a>
+      <a class="sis" href="https://sigaa.ifsc.edu.br/sigaa/public/home.jsf" target="_blank" rel="noopener"><strong><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> SIGAA</strong><span>Ensino, pesquisa e extensão: turmas, diários, projetos.</span><em>sigaa.ifsc.edu.br<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></em></a>
+      <a class="sis" href="https://psad.ifsc.edu.br" target="_blank" rel="noopener"><strong><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> PSAD / RSAD</strong><span>Plano e relatório semestral de atividade docente; prazos de preenchimento, avaliação e publicação.</span><em>psad.ifsc.edu.br<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></em></a>
+      <a class="sis" href="https://moodle.ifsc.edu.br" target="_blank" rel="noopener"><strong><i class="fa-solid fa-laptop" aria-hidden="true"></i> Moodle</strong><span>Cursos de ambientação e capacitação (e apoio a disciplinas).</span><em>moodle.ifsc.edu.br<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></em></a>
+      <a class="sis" href="https://www.ifsc.edu.br/web/campus-lages/sistemas-academicos" target="_blank" rel="noopener"><strong><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Sistemas acadêmicos</strong><span>Lista de sistemas usados por estudantes e professores do câmpus.</span><em>ifsc.edu.br/web/campus-lages<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></em></a>
+    </div>
+
+    <div class="grupo-titulo">Outros</div>
+    <div class="grade">
+      <a class="sis" href="https://assinador.iti.br/assinatura/index.xhtml" target="_blank" rel="noopener"><strong><i class="fa-solid fa-signature" aria-hidden="true"></i> Assinador gov.br</strong><span>Assinatura digital de documentos com a conta gov.br.</span><em>assinador.iti.br<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></em></a>
+      <a class="sis" href="https://www.ifsc.edu.br/web/campus-lages/calendario-academico" target="_blank" rel="noopener"><strong><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Calendário acadêmico</strong><span>Datas letivas, recessos e prazos do Câmpus Lages.</span><em>ifsc.edu.br/web/campus-lages<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></em></a>
+      <a class="sis" href="https://www.ifsc.edu.br/web/campus-lages/bibliotecas" target="_blank" rel="noopener"><strong><i class="fa-solid fa-book" aria-hidden="true"></i> Bibliotecas</strong><span>Acervo, empréstimos e serviços das bibliotecas do IFSC.</span><em>ifsc.edu.br/web/campus-lages<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></em></a>
+      <a class="sis" href="https://www.escolavirtual.gov.br" target="_blank" rel="noopener"><strong><i class="fa-solid fa-user-graduate" aria-hidden="true"></i> Escola Virtual.Gov</strong><span>Cursos gratuitos da ENAP, com certificado, úteis para capacitação.</span><em>escolavirtual.gov.br<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></em></a>
+      <div class="sis"><strong><i class="fa-solid fa-plane" aria-hidden="true"></i> SCDP</strong><span>Solicitação de diárias e passagens para viagens a serviço.</span><em>acesso solicitado pelo setor</em></div>
+      <div class="sis"><strong><i class="fa-solid fa-envelope" aria-hidden="true"></i> E-mail institucional</strong><span>Leia todos os dias: convocações e comunicados chegam por aqui.</span><em>@ifsc.edu.br</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTAL DO SERVIDOR -->
+<section id="portal">
+  <div class="wrap">
+    <h2><i class="fa-solid fa-house-user" aria-hidden="true"></i> Portal do Servidor: onde encontrar cada assunto</h2>
+    <p class="sub">O <a href="https://www.ifsc.edu.br/web/portal-do-servidor/inicio" target="_blank" rel="noopener">Portal do Servidor</a> reúne orientações, normas e formulários. Estes são os atalhos mais usados por quem está chegando.</p>
+    <div class="grade">
+      <a class="sis" href="https://www.ifsc.edu.br/web/portal-do-servidor/lages" target="_blank" rel="noopener"><strong><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Minha unidade: Lages</strong><span>Página do câmpus Lages dentro do Portal do Servidor.</span></a>
+      <a class="sis" href="https://www.ifsc.edu.br/web/portal-do-servidor/ambientacao-capacitacao-e-avaliacao-de-desempenho1" target="_blank" rel="noopener"><strong><i class="fa-solid fa-seedling" aria-hidden="true"></i> Ambientação e capacitação</strong><span>Ambientação, capacitação e avaliação de desempenho.</span></a>
+      <a class="sis" href="https://www.ifsc.edu.br/web/portal-do-servidor/carreira-do-servidor" target="_blank" rel="noopener"><strong><i class="fa-solid fa-stairs" aria-hidden="true"></i> Carreira do servidor</strong><span>Progressão, promoção, RT, IQ e RSC.</span></a>
+      <a class="sis" href="https://www.ifsc.edu.br/web/portal-do-servidor/beneficios-legais" target="_blank" rel="noopener"><strong><i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i> Benefícios legais</strong><span>Auxílios transporte, alimentação, pré-escolar, saúde.</span></a>
+      <a class="sis" href="https://www.ifsc.edu.br/web/portal-do-servidor/cadastro-jornada-de-trabalho-e-ferias" target="_blank" rel="noopener"><strong><i class="fa-solid fa-business-time" aria-hidden="true"></i> Cadastro, jornada e férias</strong><span>Dados cadastrais, frequência e programação de férias.</span></a>
+      <a class="sis" href="https://www.ifsc.edu.br/web/portal-do-servidor/afastamentos-e-licencas" target="_blank" rel="noopener"><strong><i class="fa-solid fa-plane-departure" aria-hidden="true"></i> Afastamentos e licenças</strong><span>Capacitação, pós-graduação, saúde, família.</span></a>
+      <a class="sis" href="https://www.ifsc.edu.br/web/portal-do-servidor/saude-seguranca-e-qualidade-de-vida-no-trabalho" target="_blank" rel="noopener"><strong><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Saúde e qualidade de vida</strong><span>Perícia, exames periódicos, segurança no trabalho.</span></a>
+      <a class="sis" href="https://www.ifsc.edu.br/web/portal-do-servidor/conduta-do-servidor" target="_blank" rel="noopener"><strong><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Conduta do servidor</strong><span>Ética, integridade e correição.</span></a>
+      <a class="sis" href="https://www.ifsc.edu.br/web/portal-do-servidor/normas-institucionais" target="_blank" rel="noopener"><strong><i class="fa-solid fa-gavel" aria-hidden="true"></i> Normas institucionais</strong><span>Resoluções, instruções normativas e portarias.</span></a>
+      <a class="sis" href="https://www.ifsc.edu.br/web/portal-do-servidor/editais-e-prazos-institucionais" target="_blank" rel="noopener"><strong><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Editais e prazos</strong><span>Prazos institucionais e editais abertos para servidores.</span></a>
+      <a class="sis" href="https://www.ifsc.edu.br/web/portal-do-servidor/oportunidades/afastamento-pos" target="_blank" rel="noopener"><strong><i class="fa-solid fa-user-graduate" aria-hidden="true"></i> Editais de afastamento pós</strong><span>Classificação para afastamento para mestrado e doutorado.</span></a>
+      <a class="sis" href="https://www.ifsc.edu.br/web/portal-do-servidor/processos" target="_blank" rel="noopener"><strong><i class="fa-solid fa-diagram-next" aria-hidden="true"></i> Processos mapeados</strong><span>Fluxos passo a passo dos processos institucionais.</span></a>
+      <a class="sis" href="https://www.ifsc.edu.br/web/portal-do-servidor/colegiados-e-comissoes" target="_blank" rel="noopener"><strong><i class="fa-solid fa-people-group" aria-hidden="true"></i> Colegiados e comissões</strong><span>CPPD, CIS, CDP e demais instâncias.</span></a>
+      <a class="sis" href="https://www.ifsc.edu.br/web/portal-do-servidor/aposentadoria-e-pensao" target="_blank" rel="noopener"><strong><i class="fa-solid fa-umbrella" aria-hidden="true"></i> Aposentadoria e pensão</strong><span>Regras, previdência complementar e abono de permanência.</span></a>
+      <a class="sis" href="https://www.ifsc.edu.br/web/portal-do-servidor/movimentacoes-e-desligamentos" target="_blank" rel="noopener"><strong><i class="fa-solid fa-right-left" aria-hidden="true"></i> Movimentações</strong><span>Remoção, redistribuição, exoneração e vacância.</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- CARREIRAS -->
+<section id="carreiras">
+  <div class="wrap">
+    <h2><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Sua carreira</h2>
+    <p class="sub">Docentes e TAEs são servidores públicos federais regidos pela Lei nº 8.112/1990, mas cada carreira tem regras próprias de desenvolvimento.</p>
+    <div class="duas">
+      <div class="carreira tae">
+        <h3><i class="fa-solid fa-user-gear" aria-hidden="true"></i> Técnico-Administrativo em Educação (TAE)</h3>
+        <ul>
+          <li>Plano de carreira: <strong>PCCTAE</strong> (Lei nº 11.091/2005).</li>
+          <li><strong>Progressão por capacitação</strong>: cursos realizados (ex.: Moodle IFSC, ENAP) contam para subir de nível.</li>
+          <li><strong>Progressão por mérito</strong>: vinculada à avaliação de desempenho.</li>
+          <li><strong>Incentivo à Qualificação</strong>: percentual de 10% a 75% conforme a escolaridade acima da exigida para o cargo.</li>
+          <li><strong>RSC-PCCTAE</strong>: novo Reconhecimento de Saberes e Competências para TAEs, regulamentado no IFSC em 2026 (veja abaixo).</li>
+          <li>Férias: 30 dias por ano, parceláveis em até três períodos.</li>
+          <li>Possível participação no <strong>PGD</strong>, conforme o setor.</li>
+        </ul>
+        <p class="refs"><a href="https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11091.htm" target="_blank" rel="noopener">Lei nº 11.091/2005<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></a> <a href="https://www.ifsc.edu.br/web/portal-do-servidor/carreira-do-servidor" target="_blank" rel="noopener">Carreira no Portal do Servidor<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></a></p>
+      </div>
+      <div class="carreira doc">
+        <h3><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> Docente do Ensino Básico, Técnico e Tecnológico (EBTT)</h3>
+        <ul>
+          <li>Carreira <strong>EBTT</strong> (Lei nº 12.772/2012): atuação em ensino, pesquisa, extensão e gestão.</li>
+          <li>Regime de trabalho geralmente de 40h com <strong>Dedicação Exclusiva</strong>.</li>
+          <li><strong>Retribuição por Titulação (RT)</strong> conforme especialização, mestrado ou doutorado.</li>
+          <li><strong>RSC</strong> — Reconhecimento de Saberes e Competências, equivalente à titulação para fins de RT.</li>
+          <li>Progressão e promoção por avaliação de desempenho e interstício; o RSAD alimenta essas avaliações.</li>
+          <li>Férias: 45 dias, conforme o calendário acadêmico.</li>
+        </ul>
+        <p class="refs"><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12772.htm" target="_blank" rel="noopener">Lei nº 12.772/2012<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></a> <a href="https://linkdigital.ifsc.edu.br/files/Resolucao_07_2023_CDP_-_Programa_Avaliacao_Desempenho_Estveis.pdf" target="_blank" rel="noopener">Avaliação de desempenho (Res. 07/2023/CDP)<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIREITOS -->
+<section id="direitos">
+  <div class="wrap">
+    <h2><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Direitos e deveres — o básico</h2>
+    <p class="sub">Um resumo para orientar. Em caso concreto, sempre confirme com a CGP e com a legislação vigente.</p>
+
+    <details><summary>Férias e adicional de férias</summary><div>As férias são adquiridas após 12 meses de efetivo exercício: 30 dias para TAEs (parceláveis em até três etapas) e 45 dias para docentes, conforme o calendário acadêmico. O adicional corresponde a 1/3 da remuneração do período. A programação é feita no SouGov.br, com homologação da chefia. <a href="https://www.ifsc.edu.br/web/portal-do-servidor/cadastro-jornada-de-trabalho-e-ferias" target="_blank" rel="noopener">Saiba mais</a>.</div></details>
+    <details><summary>Gratificação natalina (13º)</summary><div>Paga em duas parcelas, normalmente em junho e em novembro.</div></details>
+    <details><summary>Auxílios e benefícios</summary><div>Auxílio-alimentação, auxílio-transporte, assistência pré-escolar, auxílio-natalidade e ressarcimento de saúde suplementar. Os pedidos são feitos via SIGRH e encaminhados à CGP. Os valores são atualizados pelo governo federal — consulte a CGP e a página <a href="https://www.ifsc.edu.br/web/portal-do-servidor/beneficios-legais" target="_blank" rel="noopener">Benefícios Legais</a>.</div></details>
+    <details><summary>Licenças</summary><div>
+      <ul>
+        <li><strong>Gestante/adotante:</strong> 120 dias, prorrogáveis por mais 60 se solicitado até o fim do primeiro mês após o parto.</li>
+        <li><strong>Paternidade:</strong> 5 dias, prorrogáveis por mais 15 se solicitado em até dois dias úteis após o nascimento ou adoção.</li>
+        <li><strong>Capacitação:</strong> a cada 5 anos de efetivo exercício, até 3 meses com remuneração.</li>
+        <li><strong>Saúde própria e de pessoa da família:</strong> com regras específicas de atestado e perícia.</li>
+      </ul>
+      <p><a href="https://www.ifsc.edu.br/web/portal-do-servidor/afastamentos-e-licencas" target="_blank" rel="noopener">Afastamentos e licenças no Portal do Servidor</a></p>
+    </div></details>
+    <details><summary>Atestados médicos</summary><div>Comunique a chefia imediata em até 24 horas do início da enfermidade e cadastre o atestado no SouGov.br em até cinco dias a partir do início do afastamento.</div></details>
+    <details><summary>Estágio probatório</summary><div>Os primeiros anos de exercício são de avaliação para aquisição de estabilidade. Assiduidade, disciplina, iniciativa, produtividade e responsabilidade são observadas. Pergunte à CGP como funcionam as avaliações periódicas no IFSC e acompanhe os prazos no <a href="https://dgp.ifsc.edu.br/" target="_blank" rel="noopener">Sistema DGP</a>.</div></details>
+    <details><summary>Deveres do servidor</summary><div>
+      <ul>
+        <li>Exercer as atribuições com zelo e dedicação, com lealdade à instituição.</li>
+        <li>Cumprir normas e ordens superiores, exceto quando manifestamente ilegais.</li>
+        <li>Atender o público com presteza e tratar as pessoas com urbanidade.</li>
+        <li>Guardar sigilo sobre assuntos da repartição e zelar pelo patrimônio público.</li>
+        <li>Ser assíduo e pontual; comunicar irregularidades à autoridade competente.</li>
+        <li>Observar o Código de Ética Profissional do Servidor (Decreto nº 1.171/1994).</li>
+      </ul>
+      <p><a href="https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm" target="_blank" rel="noopener">Lei nº 8.112/1990<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></a> · <a href="https://www.planalto.gov.br/ccivil_03/decreto/d1171.htm" target="_blank" rel="noopener">Decreto nº 1.171/1994<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></a> · <a href="https://www.ifsc.edu.br/web/portal-do-servidor/conduta-do-servidor" target="_blank" rel="noopener">Conduta do servidor<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></a></p>
+    </div></details>
+    <details><summary>Proteção de dados pessoais (LGPD)</summary><div>Você terá acesso a dados de estudantes e colegas. Use-os somente para a finalidade do serviço, não compartilhe senhas, evite planilhas com dados pessoais em locais públicos e prefira os sistemas institucionais para tramitar informações. <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener">Lei nº 13.709/2018</a>.</div></details>
+  </div>
+</section>
+
+<!-- RDP -->
+<section id="rdp">
+  <div class="wrap">
+    <h2><i class="fa-solid fa-book-open-reader" aria-hidden="true"></i> RDP — Regulamento Didático-Pedagógico <span class="tag doc" style="font-size:.8rem">Docentes</span></h2>
+    <p class="sub">O RDP (<a href="https://ifsc.edu.br/documents/35989/1686355/RDP+2018/4b801ee9-8356-45c5-be50-6366d9f4e2c3" target="_blank" rel="noopener">Resolução CONSUP nº 20/2018</a> <span class="tag pdf">PDF</span>) é o documento único que rege os processos didáticos e pedagógicos de todos os câmpus do IFSC. Ele está em processo de revisão: confira sempre a versão vigente e as resoluções do CEPE que o complementam. Os artigos abaixo se referem aos cursos FIC e técnicos; a graduação tem regras equivalentes em título próprio.</p>
+
+    <div class="grade">
+      <div class="sis"><strong><i class="fa-solid fa-file-lines" aria-hidden="true"></i> Plano de ensino</strong><span>Elaborado no início de cada período, com orientação da Coordenadoria de Curso e da Coordenadoria Pedagógica. Inclui objetivos/competências, conteúdos, metodologia, instrumentos de avaliação e bibliografia. Deve estar disponível aos estudantes <strong>até a 2ª semana</strong> do período letivo (art. 16).</span></div>
+      <div class="sis"><strong><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Diário de classe</strong><span>Preenchido <strong>a cada aula</strong> no sistema acadêmico (SIGAA): aulas previstas e dadas, conteúdos, frequência e avaliações. A coordenação de curso acompanha (art. 17).</span></div>
+      <div class="sis"><strong><i class="fa-solid fa-user-check" aria-hidden="true"></i> Frequência</strong><span>Controle é responsabilidade do professor. É reprovado quem não comparecer a pelo menos <strong>75%</strong> das atividades; nesse caso, a nota final é 0. A frequência conta a partir da data da matrícula (arts. 40, 41, 100, 102).</span></div>
+      <div class="sis"><strong><i class="fa-solid fa-list-ol" aria-hidden="true"></i> Notas</strong><span>Resultado final em números inteiros de <strong>0 a 10</strong>; aprovação com nota mínima <strong>6</strong>. Os instrumentos de avaliação devem ser diversificados e previstos no plano (arts. 36, 41, 96, 102).</span></div>
+      <div class="sis"><strong><i class="fa-solid fa-stopwatch" aria-hidden="true"></i> Devolução</strong><span>As avaliações corrigidas devem ser devolvidas em até <strong>15 dias letivos</strong> após a aplicação (arts. 36 e 96).</span></div>
+      <div class="sis"><strong><i class="fa-solid fa-rotate" aria-hidden="true"></i> Recuperação</strong><span>Feita durante o período letivo, de preferência no horário de aula, podendo incluir atendimento paralelo e estudos dirigidos. Vale a <strong>maior nota</strong> entre antes e depois da recuperação (arts. 38 e 98).</span></div>
+      <div class="sis"><strong><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i> Segunda chamada</strong><span>Direito do estudante em caso de doença (com atestado médico ou odontológico), falecimento de familiar ou convocação judicial/militar. O requerimento deve ser feito em até 2 dias letivos após o fim do afastamento (arts. 37 e 97).</span></div>
+      <div class="sis"><strong><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Revisão e recursos</strong><span>O estudante pode pedir revisão em até 2 dias úteis após a divulgação. A banca tem dois professores da área e um profissional da Coordenadoria Pedagógica, sem o autor da prova, e pode alterar a nota. O professor fornece os objetivos e critérios (arts. 39 e 99).</span></div>
+      <div class="sis"><strong><i class="fa-solid fa-users" aria-hidden="true"></i> Conselho de classe</strong><span>Nos cursos técnicos é obrigatório, com ao menos um encontro intermediário e um final por período; a presença docente é obrigatória. Discussões de desempenho individual não contam com estudantes (art. 103).</span></div>
+      <div class="sis"><strong><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Aproveitamento e saberes</strong><span>Validação de estudos exige que o componente cursado cubra pelo menos 75% do conteúdo e da carga horária. Reconhecimento de saberes e extraordinário aproveitamento são avaliados por comissão de pelo menos dois professores (arts. 91–95). Na graduação, veja a Resolução CEPE nº 50/2026.</span></div>
+      <div class="sis"><strong><i class="fa-solid fa-handshake" aria-hidden="true"></i> Monitoria</strong><span>O professor orientador elabora o plano com o monitor, participa da seleção e supervisiona. O monitor não corrige avaliações (arts. 105–106).</span></div>
+      <div class="sis"><strong><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Calendário</strong><span>Calendário acadêmico anual aprovado pelo CONSUP. Semestre com no mínimo 100 dias letivos (cursos técnicos). <a href="https://www.ifsc.edu.br/web/campus-lages/calendario-academico" target="_blank" rel="noopener">Ver calendário de Lages</a>.</span></div>
+    </div>
+    <p class="nota">Também complementam o RDP: o Regulamento de Estágio, o regulamento de Projetos Integradores, TCC e Atividades Complementares, o <a href="https://wiki.sj.ifsc.edu.br/images/4/4d/RESOL_CEPE_63_2025-07-03_Cria_CCD.pdf" target="_blank" rel="noopener">Código de Convivência Discente (Resolução CEPE nº 63/2025)</a> e os PPCs de cada curso, disponíveis nos <a href="https://www.ifsc.edu.br/web/campus-lages/documentos-norteadores" target="_blank" rel="noopener">documentos norteadores do câmpus</a>.</p>
+  </div>
+</section>
+
+<!-- PROJETOS -->
+<section id="projetos">
+  <div class="wrap">
+    <h2><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Projetos de ensino, pesquisa e extensão</h2>
+    <p class="sub">Docentes e TAEs podem coordenar ou participar de projetos. Todos são cadastrados no <strong>SIGAA</strong> e precisam da autorização da chefia imediata para a carga horária da equipe. Os projetos podem ser propostos em editais com recursos (bolsas, materiais) ou em <strong>fluxo contínuo</strong>, sem recursos.</p>
+
+    <div class="tempo" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <div class="etapa" style="border-top:5px solid var(--verde)">
+        <h4><i class="fa-solid fa-book-open" aria-hidden="true"></i> Ensino</h4>
+        <p class="ch">Norma: Resolução CEPE nº 10/2023 (Programas e Projetos de Ensino) · Pró-Reitoria: PROEN/DIREN</p>
+        <ul style="padding-left:18px;margin:8px 0 0">
+          <li>Conjunto de ações para melhorar o processo de ensino e aprendizagem: nivelamento, laboratórios, monitorias, oficinas, formação de servidores.</li>
+          <li>Cadastro no módulo <strong>SIGAA-Extensão</strong> (o módulo próprio de ensino está em desenvolvimento).</li>
+          <li>Editais da PROEN (inclusive em fluxo contínuo) e editais do câmpus (DEPE).</li>
+          <li>Não servem para integralizar a carga horária de componentes curriculares.</li>
+        </ul>
+        <p class="ch" style="margin-top:10px"><i class="fa-solid fa-envelope" aria-hidden="true"></i> DEPE Lages: <a href="mailto:depe.lgs@ifsc.edu.br">depe.lgs@ifsc.edu.br</a> · 3221-4209</p>
+      </div>
+      <div class="etapa" style="border-top:5px solid var(--azul)">
+        <h4><i class="fa-solid fa-flask" aria-hidden="true"></i> Pesquisa</h4>
+        <p class="ch">Norma: Resolução CEPE nº 63/2022 · Pró-Reitoria: PROPPI</p>
+        <ul style="padding-left:18px;margin:8px 0 0">
+          <li>Pesquisa aplicada, iniciação científica e tecnológica, inovação; cadastro no <strong>SIGAA-Pesquisa</strong>.</li>
+          <li>Edital de fluxo contínuo da PROPPI para projetos sem recursos; editais com bolsas e fomento ao longo do ano.</li>
+          <li>O coordenador entrega relatório final via SIGAA e divulga os resultados (no fluxo contínuo, em até 7 meses após o término).</li>
+          <li>Participe ou crie um grupo no <a href="https://dgp.cnpq.br/dgp/" target="_blank" rel="noopener">Diretório de Grupos do CNPq</a> e mantenha o <a href="https://lattes.cnpq.br" target="_blank" rel="noopener">Lattes</a> atualizado.</li>
+        </ul>
+        <p class="ch" style="margin-top:10px"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Pesquisa Lages: <a href="mailto:pesquisa.lages@ifsc.edu.br">pesquisa.lages@ifsc.edu.br</a> · 3221-4258 · <a href="https://www.ifsc.edu.br/web/campus-lages/pesquisa-e-inovacao" target="_blank" rel="noopener">página</a></p>
+      </div>
+      <div class="etapa" style="border-top:5px solid var(--laranja)">
+        <h4><i class="fa-solid fa-seedling" aria-hidden="true"></i> Extensão</h4>
+        <p class="ch">Norma: Resolução CONSUP nº 61/2016 · Pró-Reitoria: PROEX/DIREX</p>
+        <ul style="padding-left:18px;margin:8px 0 0">
+          <li>Programas, projetos, cursos e eventos com a comunidade externa, enquadrados nas oito áreas temáticas da extensão.</li>
+          <li>Cadastro no <strong>SIGAA-Extensão</strong>; cursos e eventos ligados a um projeto são cadastrados depois no edital de fluxo contínuo e vinculados a ele.</li>
+          <li><strong>Curricularização da extensão</strong>: na graduação, pelo menos 10% da carga horária do curso é de atividades de extensão (Resolução CNE/CES nº 7/2018), conforme o PPC.</li>
+        </ul>
+        <p class="ch" style="margin-top:10px"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Extensão Lages: <a href="mailto:ext.lgs@ifsc.edu.br">ext.lgs@ifsc.edu.br</a> · 3221-4261 · <a href="https://www.ifsc.edu.br/web/campus-lages/extensao" target="_blank" rel="noopener">página</a></p>
+      </div>
+    </div>
+
+    <h3 class="titulo">Passo a passo comum</h3>
+    <details open><summary>Como propor um projeto</summary><div>
+      <ol>
+        <li>Converse com a chefia (DEPE) e com a coordenação de pesquisa ou de extensão do câmpus.</li>
+        <li>Leia o edital e a resolução da área; baixe os modelos e manuais no <a href="https://www.ifsc.edu.br/web/portal-do-servidor/oportunidades/epe" target="_blank" rel="noopener">Portal do Servidor → Ensino, Pesquisa e Extensão</a>.</li>
+        <li>Cadastre a proposta no SIGAA, com equipe, cronograma, orçamento (se houver) e plano de trabalho dos bolsistas.</li>
+        <li>Cada integrante precisa de <strong>autorização da chefia</strong> no SIGAA, dentro do prazo do edital.</li>
+        <li>Depois de aprovado: selecione bolsistas, registre a carga horária no <a href="#psad">PSAD</a>, acompanhe frequência e relatórios.</li>
+        <li>Ao final: relatório e prestação de contas. Pendências deixam o coordenador <strong>inadimplente</strong> e impedem novos editais.</li>
+      </ol>
+    </div></details>
+    <details><summary>Projetos integrados (ensino + pesquisa + extensão)</summary><div>
+      Há editais conjuntos PROEN/PROPPI/PROEX de fomento às atividades indissociáveis entre ensino, pesquisa e extensão, muitas vezes lançados por câmpus. Fique de olho nos <a href="https://www.ifsc.edu.br/web/campus-lages/chamadas-publicas" target="_blank" rel="noopener">editais e chamadas do câmpus Lages</a>.
+    </div></details>
+    <details><summary>Quem não pode concorrer a alguns editais</summary><div>
+      Em geral, ocupantes de cargo de direção, servidores lotados nas diretorias que gerenciam o edital, coordenadores de pesquisa/extensão do câmpus e quem tem acesso de chefia ao módulo do SIGAA ficam impedidos. Professores substitutos e temporários podem participar de equipes conforme cada edital.
+    </div></details>
+  </div>
+</section>
+
+<!-- PSAD / RSAD -->
+<section id="psad">
+  <div class="wrap">
+    <h2><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> PSAD e RSAD <span class="tag doc" style="font-size:.8rem">Docentes</span></h2>
+    <p class="sub">Todo semestre, cada docente planeja (PSAD) e depois relata (RSAD) como distribuiu sua carga horária entre ensino, pesquisa, extensão, gestão e capacitação. O preenchimento é obrigatório e é feito só no sistema eletrônico institucional: <a href="https://psad.ifsc.edu.br" target="_blank" rel="noopener">psad.ifsc.edu.br</a>.</p>
+
+    <div class="duas">
+      <div class="carreira doc">
+        <h3><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> PSAD — Plano Semestral de Atividade Docente</h3>
+        <ul>
+          <li>Feito no <strong>início do semestre</strong>, com as atividades planejadas e suas cargas horárias.</li>
+          <li>O docente planeja seguindo a <strong>orientação da chefia imediata</strong> (Chefia do DEPE/ensino).</li>
+          <li>Tem três etapas: <strong>preenchimento</strong> pelo docente, <strong>avaliação</strong> pela chefia e <strong>publicação</strong> dos planos.</li>
+          <li>Se o plano não for preenchido ou for reprovado, há comunicação formal e possibilidade de recurso.</li>
+        </ul>
+      </div>
+      <div class="carreira doc">
+        <h3><i class="fa-solid fa-file-circle-check" aria-hidden="true"></i> RSAD — Relatório Semestral de Atividade Docente</h3>
+        <ul>
+          <li>Feito no <strong>fim do semestre</strong>: descreve o que foi realizado e justifica o que não foi feito do planejado.</li>
+          <li>A carga horária vem do PSAD; registre também atividades extras e mudanças no semestre.</li>
+          <li>É usado nas avaliações de <strong>estágio probatório</strong> e de <strong>desempenho</strong> (progressão), além de orientar a distribuição do semestre seguinte.</li>
+          <li>Guarde comprovantes (portarias, atas, certificados): eles também servem para o RSC.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="titulo">Regras de carga horária (<a href="https://ifsc.edu.br/documents/d/noticias/resolucao_consup_40_2023_ch_docente" target="_blank" rel="noopener">Resolução CONSUP nº 40/2023</a>)</h3>
+    <details open><summary>Categorias de atividade e base de cálculo</summary><div>
+      <p>A carga do regime (40h DE, 40h ou 20h) é distribuída entre <strong>ensino, pesquisa, extensão, gestão/representação/designação e qualificação/capacitação</strong>. O ensino em cursos regulares tem prioridade. A carga semanal é calculada com base em <strong>20 semanas</strong> por semestre.</p>
+    </div></details>
+    <details><summary>Quantas horas de aula?</summary><div>
+      <ul>
+        <li><strong>40h / DE:</strong> de 14 a 18 horas semanais de aula. O mínimo vem sendo escalonado: 12h em 2026 e <strong>14h a partir de 2027</strong>.</li>
+        <li><strong>20h:</strong> 10 horas semanais de aula.</li>
+        <li>Coordenadores de projeto de pesquisa/extensão podem ter mínimo de 8h de aula; participantes, 10h. Representação pode reduzir o mínimo para 12h. Há outras reduções para pós-graduação stricto sensu e casos especiais.</li>
+      </ul>
+    </div></details>
+    <details><summary>Organização do ensino, extraclasse e reuniões</summary><div>
+      <ul>
+        <li>Cada hora de aula gera <strong>uma hora adicional</strong> de organização e apoio ao ensino (preparação, correção etc.).</li>
+        <li>São obrigatórias pelo menos <strong>1h de reuniões pedagógicas</strong> e <strong>1h de atendimento extraclasse</strong> por semana, além dessa carga.</li>
+        <li>Na primeira oferta de componente a distância, a preparação pode ser alocada no período anterior. Materiais de AEE e de Educação Bilíngue de Surdos têm carga extra.</li>
+      </ul>
+    </div></details>
+    <details><summary>Gestão e funções</summary><div>
+      <p>Ocupantes de FG/FCC registram de 8 a 24h de gestão e de 6 a 12h de aula. CD3 e CD4 têm recomendação de até 4h de aula. Designações por portaria (coordenações, comissões) entram como gestão/designação conforme o art. 28. É vedado contar duas vezes a mesma atividade (ex.: coordenar e participar do mesmo projeto).</p>
+    </div></details>
+
+    <div class="nota">
+      <i class="fa-solid fa-lightbulb" aria-hidden="true"></i> <strong>Dicas para o primeiro PSAD:</strong> converse com a chefia antes de preencher; confira os prazos em <a href="https://psad.ifsc.edu.br" target="_blank" rel="noopener">psad.ifsc.edu.br</a> e os divulgados pelo DEPE do câmpus; registre cada projeto com o número de cadastro (SIGAA) e cada designação com a portaria; e, no RSAD, justifique com clareza o que mudou em relação ao planejado.
+    </div>
+  </div>
+</section>
+
+<!-- DESENVOLVIMENTO -->
+<section id="desenvolvimento">
+  <div class="wrap">
+    <h2><i class="fa-solid fa-award" aria-hidden="true"></i> RSC, capacitação e afastamentos</h2>
+    <p class="sub">Como o IFSC reconhece sua trajetória e apoia sua formação. As regras mudam com frequência: confirme sempre a norma e o edital vigentes com a CGP.</p>
+
+    <div class="duas">
+      <div class="carreira doc">
+        <h3><i class="fa-solid fa-medal" aria-hidden="true"></i> RSC Docente (EBTT)</h3>
+        <ul>
+          <li>Reconhece saberes e competências construídos na experiência profissional e acadêmica, com efeito <strong>apenas financeiro</strong> sobre a Retribuição por Titulação.</li>
+          <li>Níveis: <strong>RSC-I</strong> (equivale à RT de especialização para quem é graduado), <strong>RSC-II</strong> (RT de mestrado para especialistas) e <strong>RSC-III</strong> (RT de doutorado para mestres).</li>
+          <li>Base legal: Lei nº 12.772/2012, <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12863.htm" target="_blank" rel="noopener">Lei nº 12.863/2013</a> e Resolução nº 01/2014 do Conselho Permanente para o RSC (CPRSC).</li>
+          <li>No IFSC: Resolução nº 29/2014/CONSUP (fluxo, avaliação e concessão).</li>
+          <li>O pedido é feito com <strong>memorial descritivo</strong> e comprovação das atividades, analisado por banca.</li>
+          <li>O RSC <strong>não substitui o título</strong> para outros fins (ex.: credenciamento em pós-graduação, editais que exigem titulação).</li>
+        </ul>
+      </div>
+      <div class="carreira tae">
+        <h3><i class="fa-solid fa-medal" aria-hidden="true"></i> RSC-PCCTAE (TAEs)</h3>
+        <ul>
+          <li>Novidade de 2026: o IFSC aprovou a regulamentação interna do RSC para Técnico-Administrativos em Educação (Resolução CONSUP nº 226/2026).</li>
+          <li>O funcionamento da comissão avaliadora (CRSC-PCCTAE) está na Instrução Normativa nº 23/2026.</li>
+          <li>Requisitos, níveis, pontuação e prazos: consulte a resolução em <a href="https://www.ifsc.edu.br/web/portal-do-servidor/normas-institucionais" target="_blank" rel="noopener">Normas institucionais</a> e acompanhe os comunicados da DGP e da CGP.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="titulo">Afastamentos e licenças para formação</h3>
+    <details><summary>Licença para capacitação (TAEs e Docentes)</summary><div>
+      <p>A cada 5 anos de efetivo exercício, o servidor pode usufruir de até 3 meses de licença remunerada para capacitação. No IFSC, a <a href="https://linkdigital.ifsc.edu.br/files/Resoluo_11.2019_alterada_em_20_03_2023.pdf" target="_blank" rel="noopener">Resolução nº 11/2019/CDP (com alterações)</a> prevê seu uso para cursos de curta duração e para a elaboração de TCC, monografia, dissertação, tese, livre-docência ou estágio pós-doutoral.</p>
+      <p>A licença deve estar prevista no Plano de Desenvolvimento de Pessoas (PDP) e ter o pedido feito com antecedência, com a anuência da chefia.</p>
+    </div></details>
+    <details><summary>Afastamento integral para pós-graduação — Docentes</summary><div>
+      <p>A Lei nº 12.772/2012 (art. 30) permite afastar docentes para mestrado, doutorado ou pós-doutorado independentemente do tempo no cargo. No IFSC, a classificação para afastamento <strong>com professor substituto</strong> é feita por editais anuais da DGP/PROPPI (ex.: Edital 01/2026/DGP/PROPPI), publicados em <a href="https://www.ifsc.edu.br/web/portal-do-servidor/oportunidades/afastamento-pos" target="_blank" rel="noopener">Oportunidades → Pós-graduação</a>.</p>
+      <p>Observe o planejamento do seu curso/área: o afastamento depende do interesse da administração e da organização do câmpus.</p>
+    </div></details>
+    <details><summary>Afastamento integral para pós-graduação — TAEs</summary><div>
+      <p>O IFSC publica editais próprios para classificar TAEs matriculados em mestrado ou doutorado reconhecidos pela CAPES. Quem ficar classificado fora do número de vagas ainda pode ser afastado com anuência da chefia e da direção do câmpus.</p>
+      <p>Pela Lei nº 8.112/1990 (art. 96-A), em regra é preciso ter ao menos 3 anos de efetivo exercício para mestrado e 4 anos para doutorado (incluído o estágio probatório), não ter tido afastamento semelhante recentemente e, ao retornar, permanecer no cargo por período igual ao do afastamento.</p>
+    </div></details>
+    <details><summary>Horário especial de estudante e participação parcial</summary><div>
+      <p>Quando o curso coincide com a jornada, é possível pedir horário especial com compensação, ou afastamento parcial, conforme as normas do IFSC. Converse com a chefia e a CGP antes de se matricular.</p>
+    </div></details>
+    <details><summary>Afastamento para eventos, missões e viagens a serviço</summary><div>
+      <p>Participação em congressos, cursos curtos e missões de trabalho são autorizadas pela chefia e, quando há custos, tramitam pelo SCDP (diárias e passagens). Viagens ao exterior seguem regras específicas e prazos maiores.</p>
+    </div></details>
+  </div>
+</section>
+
+<!-- COMISSÕES -->
+<section id="comissoes">
+  <div class="wrap">
+    <h2><i class="fa-solid fa-people-group" aria-hidden="true"></i> Comissões, colegiados e representação</h2>
+    <p class="sub">O IFSC tem gestão participativa. Você pode ser eleito ou designado para representar seus pares, e essa atuação também conta na sua trajetória (por exemplo, no RSC e nas avaliações de desempenho). Veja os <a href="https://www.ifsc.edu.br/web/campus-lages/colegiados" target="_blank" rel="noopener">colegiados do câmpus</a> e os <a href="https://www.ifsc.edu.br/web/portal-do-servidor/colegiados-e-comissoes" target="_blank" rel="noopener">colegiados institucionais</a>.</p>
+
+    <div class="grade">
+      <div class="sis"><strong><i class="fa-solid fa-user-tie" aria-hidden="true"></i> CPPD</strong><span>Comissão Permanente de Pessoal Docente. Assessora a Reitoria e delibera sobre processos internos da carreira docente (progressões, RSC, regime de trabalho). Tem um representante docente eleito por câmpus, com mandato de 3 anos.</span></div>
+      <div class="sis"><strong><i class="fa-solid fa-people-group" aria-hidden="true"></i> CIS</strong><span>Comissão Interna de Supervisão do PCCTAE. Acompanha, orienta, fiscaliza e avalia a implementação do plano de carreira dos TAEs. Tem um representante TAE eleito por câmpus.</span></div>
+      <div class="sis"><strong><i class="fa-solid fa-sitemap" aria-hidden="true"></i> CDP</strong><span>Colegiado de Desenvolvimento de Pessoas. Órgão de assessoramento que reúne representantes da CPPD e da CIS por região e trata de normas de gestão de pessoas (capacitação, afastamentos etc.).</span></div>
+      <div class="sis"><strong><i class="fa-solid fa-chart-line" aria-hidden="true"></i> CPA</strong><span>Comissão Própria de Avaliação. Conduz a autoavaliação institucional; tem comissão central e comissões locais com docentes, TAEs e estudantes.</span></div>
+      <div class="sis"><strong><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> CISSP</strong><span>Comissão Interna de Saúde do Servidor Público. Identifica riscos nos ambientes de trabalho, elabora mapas de risco e promove saúde e segurança. Membros designados, mandato de 2 anos.</span></div>
+      <div class="sis"><strong><i class="fa-solid fa-landmark" aria-hidden="true"></i> CONSUP e CEPE</strong><span>Conselho Superior (órgão máximo) e Colegiado de Ensino, Pesquisa e Extensão. Têm representantes eleitos de cada segmento.</span></div>
+      <div class="sis"><strong><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Colegiado do Câmpus</strong><span>Instância consultiva e deliberativa local, presidida pela Direção-Geral, com representantes de servidores, estudantes e comunidade.</span></div>
+      <div class="sis"><strong><i class="fa-solid fa-book-bookmark" aria-hidden="true"></i> Colegiado de curso e NDE</strong><span>Docentes (e, no colegiado, também TAEs e estudantes) acompanham o projeto pedagógico. O NDE cuida da concepção e atualização do PPC dos cursos superiores.</span></div>
+      <div class="sis"><strong><i class="fa-solid fa-file-signature" aria-hidden="true"></i> Comissões designadas por portaria</strong><span>Comissões eleitorais, de processos seletivos, de inventário, de heteroidentificação, NAPNE, bancas e grupos de trabalho, entre outras.</span></div>
+    </div>
+
+    <div class="nota alerta">
+      <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <strong>Fique atento:</strong> para concorrer à CPPD ou à CIS é preciso ser servidor do quadro permanente em efetivo exercício. Não podem se candidatar quem ocupa cargo de direção nem quem já é membro do CEPE, do CDP, da CIS ou da CPPD. Guarde as portarias de designação e as atas: elas comprovam sua participação em progressões e no RSC.
+    </div>
+  </div>
+</section>
+
+<!-- CÂMPUS -->
+<section id="campus">
+  <div class="wrap">
+    <h2><i class="fa-solid fa-school" aria-hidden="true"></i> O Câmpus Lages</h2>
+    <p class="sub">Localizado na Serra Catarinense, ao lado do Orion Parque Tecnológico, o câmpus oferta cursos técnicos (integrados, concomitantes e subsequentes), graduações, especializações e cursos de qualificação profissional. Conheça o <a href="https://www.ifsc.edu.br/web/campus-lages/historico" target="_blank" rel="noopener">histórico do câmpus</a>.</p>
+    <div class="info">
+      <div class="bloco">
+        <h4><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Endereço</h4>
+        Rua Heitor Villa Lobos, 222 — Bairro São Francisco<br>Lages/SC — CEP 88506-400<br>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=IFSC+C%C3%A2mpus+Lages+Rua+Heitor+Villa+Lobos+222" target="_blank" rel="noopener">Abrir no mapa<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></a>
+      </div>
+      <div class="bloco">
+        <h4><i class="fa-solid fa-phone" aria-hidden="true"></i> Telefone geral</h4>
+        <a href="tel:+554932214200">(49) 3221-4200</a><br>
+        Assessoria da Direção: <a href="mailto:assessoria.lages@ifsc.edu.br">assessoria.lages@ifsc.edu.br</a>
+      </div>
+      <div class="bloco">
+        <h4><i class="fa-solid fa-globe" aria-hidden="true"></i> Páginas do câmpus</h4>
+        <a href="https://www.ifsc.edu.br/web/campus-lages" target="_blank" rel="noopener">Página inicial</a> ·
+        <a href="https://www.ifsc.edu.br/web/campus-lages/estrutura-organizacional" target="_blank" rel="noopener">Estrutura organizacional</a> ·
+        <a href="https://www.ifsc.edu.br/web/campus-lages/documentos-norteadores" target="_blank" rel="noopener">Documentos norteadores</a> ·
+        <a href="https://www.ifsc.edu.br/web/campus-lages/horario-dos-professores" target="_blank" rel="noopener">Horário dos professores</a> ·
+        <a href="https://www.ifsc.edu.br/web/campus-lages/noticias" target="_blank" rel="noopener">Notícias</a>
+      </div>
+      <div class="bloco">
+        <h4><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Alguns marcos</h4>
+        <ul class="linha-tempo-campus" style="list-style:none;padding:0;margin:0">
+          <li style="padding-left:12px;border-left:3px solid var(--verde-medio);margin-bottom:6px"><b>2007</b> — início do Curso Técnico em Agronegócio</li>
+          <li style="padding-left:12px;border-left:3px solid var(--verde-medio);margin-bottom:6px"><b>2015</b> — início do Bacharelado em Ciência da Computação</li>
+          <li style="padding-left:12px;border-left:3px solid var(--verde-medio);margin-bottom:6px"><b>2016</b> — início da Engenharia Mecânica</li>
+          <li style="padding-left:12px;border-left:3px solid var(--verde-medio)"><b>2027</b> — primeiros cursos técnicos integrados ao ensino médio (Agricultura e Biotecnologia)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="titulo">Cursos ofertados</h3>
+    <div class="cursos">
+      <div class="bloco">
+        <h4><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Graduação</h4>
+        <ul>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/ciencia-da-computacao/Campus-Lages/29/39/jmsqMc8zVr27" target="_blank" rel="noopener">Bacharelado em Ciência da Computação</a></li>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/engenharia-mecanica/Campus-Lages/87/136/jmsqMc8zVr27" target="_blank" rel="noopener">Engenharia Mecânica</a></li>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/engenharia-quimica/Campus-Lages/88/138/jmsqMc8zVr27" target="_blank" rel="noopener">Engenharia Química</a></li>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/gestao-agronegocio/Campus-Lages/132/186/jmsqMc8zVr27" target="_blank" rel="noopener">Tecnologia em Gestão do Agronegócio</a></li>
+        </ul>
+      </div>
+      <div class="bloco">
+        <h4><i class="fa-solid fa-user-graduate" aria-hidden="true"></i> Especialização</h4>
+        <ul>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/agroecologia/Campus-Lages/8/15/jmsqMc8zVr27" target="_blank" rel="noopener">Agroecologia</a></li>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/automacao-industrial/Campus-Lages/23/2006/jmsqMc8zVr27" target="_blank" rel="noopener">Automação Industrial</a></li>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/gestao-servi%C3%A7os-saude/Campus-Lages/127/180/jmsqMc8zVr27" target="_blank" rel="noopener">Gestão de Serviços de Saúde</a> <span class="tag web">EaD</span></li>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/gestao-escolar/Campus-Lages/136/190/jmsqMc8zVr27" target="_blank" rel="noopener">Gestão Escolar</a></li>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/marketing/Campus-Lages/169/225/jmsqMc8zVr27" target="_blank" rel="noopener">Marketing</a></li>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/tecnologias-praticas-educacionais/Campus-Lages/134/187/jmsqMc8zVr27" target="_blank" rel="noopener">Tecnologias e Práticas Educacionais</a></li>
+        </ul>
+      </div>
+      <div class="bloco">
+        <h4><i class="fa-solid fa-gears" aria-hidden="true"></i> Técnicos integrados e concomitantes</h4>
+        <ul>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/tecnico-integrado-agricultura/Campus-Lages/44001/70005/jmsqMc8zVr27" target="_blank" rel="noopener">Agricultura</a> <span class="tag web">integrado</span></li>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/tecnico-integrado-biotecnologia/Campus-Lages/44002/70006/jmsqMc8zVr27" target="_blank" rel="noopener">Biotecnologia</a> <span class="tag web">integrado</span></li>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/agroecologia/Campus-Lages/7/14/jmsqMc8zVr27" target="_blank" rel="noopener">Agroecologia</a> <span class="tag web">concomitante</span></li>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/biotecnologia/Campus-Lages/27/36001/jmsqMc8zVr27" target="_blank" rel="noopener">Biotecnologia</a> <span class="tag web">concomitante</span></li>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/informatica-para-internet/Campus-Lages/151/207/jmsqMc8zVr27" target="_blank" rel="noopener">Informática para Internet</a> <span class="tag web">concomitante</span></li>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/mecatronica/Campus-Lages/173/231/jmsqMc8zVr27" target="_blank" rel="noopener">Mecatrônica</a> <span class="tag web">concomitante</span></li>
+        </ul>
+      </div>
+      <div class="bloco">
+        <h4><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Técnicos subsequentes</h4>
+        <ul>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/administracao/Campus-Lages/3/24001/jmsqMc8zVr27" target="_blank" rel="noopener">Administração</a> <span class="tag web">EaD</span></li>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/subsequente-agroecologia/Campus-Lages/38002/56003/jmsqMc8zVr27" target="_blank" rel="noopener">Agroecologia</a></li>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/biotecnologia/Campus-Lages/28/38/jmsqMc8zVr27" target="_blank" rel="noopener">Biotecnologia</a></li>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/desenvolvimento-de-sistemas-ead/Campus-Lages/47/4008/jmsqMc8zVr27" target="_blank" rel="noopener">Desenvolvimento de Sistemas</a> <span class="tag web">EaD</span></li>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/eletrotecnica/Campus-Lages/77/60001/jmsqMc8zVr27" target="_blank" rel="noopener">Eletrotécnica</a></li>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/mecanica/Campus-Lages/184/50001/jmsqMc8zVr27" target="_blank" rel="noopener">Mecânica</a></li>
+          <li><a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos/-/visualizar/quimica/Campus-Lages/189/258/jmsqMc8zVr27" target="_blank" rel="noopener">Química</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="nota"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Lista conforme a página <a href="https://www.ifsc.edu.br/web/campus-lages/todos-os-cursos" target="_blank" rel="noopener">Todos os cursos</a> em dezembro de 2026. Cursos de qualificação profissional (FIC) e idiomas ficam em <a href="https://www.ifsc.edu.br/web/campus-lages/qualificacao-profissional" target="_blank" rel="noopener">Qualificação profissional</a>.</p>
+  </div>
+</section>
+
+<!-- CONTATOS -->
+<section id="contatos">
+  <div class="wrap">
+    <h2><i class="fa-solid fa-address-book" aria-hidden="true"></i> Contatos dos setores</h2>
+    <p class="sub">Telefone geral: (49) 3221-4200. Os ramais abaixo são discagem direta (49) 3221-XXXX. Dados da página oficial <a href="https://www.ifsc.edu.br/web/campus-lages/horarios-e-contatos-dos-setores" target="_blank" rel="noopener">Horários e contatos dos setores</a> (dez/2026) — lá também estão os horários e a agenda PGD de cada setor.</p>
+    <input class="busca" id="busca-contato" type="search" placeholder="Buscar setor, curso, pessoa ou e-mail…" aria-label="Buscar nos contatos">
+    <div class="tabela-wrap">
+      <table id="tabela-contatos">
+        <thead><tr><th>Setor</th><th>E-mail</th><th>Telefone</th></tr></thead>
+        <tbody>
+          <tr class="grupo"><th colspan="3">Direção e administração</th></tr>
+          <tr><td>Direção-Geral<span class="resp">Vilson Heck Junior</span></td><td><a href="mailto:direcao.lages@ifsc.edu.br">direcao.lages@ifsc.edu.br</a></td><td>3221-4210</td></tr>
+          <tr><td>Assessoria da Direção-Geral<span class="resp">Karine Leite</span></td><td><a href="mailto:assessoria.lages@ifsc.edu.br">assessoria.lages@ifsc.edu.br</a></td><td>3221-4208</td></tr>
+          <tr><td>Relações Externas e Eventos<span class="resp">Joana Nunes Costa</span></td><td><a href="mailto:relacoesexternas.lgs@ifsc.edu.br">relacoesexternas.lgs@ifsc.edu.br</a></td><td>3221-4243 / 4263</td></tr>
+          <tr class="destaque"><td><strong>Coordenadoria de Gestão de Pessoas (CGP)</strong><span class="resp">Daniela Marcon de Sousa · equipe: Geancarlo Vieira Werner (4213)</span></td><td><a href="mailto:cgp.lgs@ifsc.edu.br">cgp.lgs@ifsc.edu.br</a></td><td>3221-4211</td></tr>
+          <tr><td>Comitê Local do PGD</td><td><a href="mailto:pgd.lgs@ifsc.edu.br">pgd.lgs@ifsc.edu.br</a></td><td>—</td></tr>
+          <tr><td>Departamento de Administração (DAM)<span class="resp">Kathilce Martins Amorim</span></td><td><a href="mailto:dam.lgs@ifsc.edu.br">dam.lgs@ifsc.edu.br</a></td><td>3221-4218</td></tr>
+          <tr><td>Assessoria do DAM<span class="resp">Luciana Velho</span></td><td><a href="mailto:assessoria.dam.lgs@ifsc.edu.br">assessoria.dam.lgs@ifsc.edu.br</a></td><td>3221-4219</td></tr>
+          <tr><td>Compras e Materiais<span class="resp">Priscilla Felix Schneider</span></td><td><a href="mailto:compras.lages@ifsc.edu.br">compras.lages@ifsc.edu.br</a></td><td>3221-4232</td></tr>
+          <tr><td>Engenharia civil (DAM)<span class="resp">Gabriel Gavião Mendes</span></td><td>—</td><td>3221-4206</td></tr>
+          <tr class="destaque"><td><strong>Tecnologia da Informação (CTIC)</strong><span class="resp">Robson Costa · Glaidson Menegazzo Verzeletti (4221)</span></td><td><a href="mailto:suporte.ti.lgs@ifsc.edu.br">suporte.ti.lgs@ifsc.edu.br</a></td><td>3221-4221</td></tr>
+          <tr><td>Suporte Técnico Acadêmico<span class="resp">Silvio Lemuel Nunes Wieniewski</span></td><td><a href="mailto:suporte.ti.lgs@ifsc.edu.br">suporte.ti.lgs@ifsc.edu.br</a></td><td>3221-4223</td></tr>
+
+          <tr class="grupo"><th colspan="3">Ensino, pesquisa e extensão</th></tr>
+          <tr class="destaque"><td><strong>Departamento de Ensino, Pesquisa e Extensão (DEPE)</strong><span class="resp">Silmar Primieri</span></td><td><a href="mailto:depe.lgs@ifsc.edu.br">depe.lgs@ifsc.edu.br</a></td><td>3221-4209</td></tr>
+          <tr><td>Assessoria do DEPE<span class="resp">Gustavo Henrique Santos Flores Ponce</span></td><td><a href="mailto:assessoria.depe.lgs@ifsc.edu.br">assessoria.depe.lgs@ifsc.edu.br</a></td><td>3221-4207</td></tr>
+          <tr class="destaque"><td><strong>Coordenadoria Pedagógica</strong><span class="resp">Dariana Karine Koech · pedagogia, psicologia, serviço social e assistência de alunos</span></td><td><a href="mailto:npe.lgs@ifsc.edu.br">npe.lgs@ifsc.edu.br</a></td><td>3221-4270</td></tr>
+          <tr><td>Registro Acadêmico<span class="resp">Deborah Hoeschl</span></td><td><a href="mailto:ra.lgs@ifsc.edu.br">ra.lgs@ifsc.edu.br</a></td><td>3221-4235 / 4215</td></tr>
+          <tr><td>Pesquisa e Inovação<span class="resp">Jaqueline Suave</span></td><td><a href="mailto:pesquisa.lages@ifsc.edu.br">pesquisa.lages@ifsc.edu.br</a></td><td>3221-4258</td></tr>
+          <tr><td>Extensão<span class="resp">Michael Ramos Nunes</span></td><td><a href="mailto:ext.lgs@ifsc.edu.br">ext.lgs@ifsc.edu.br</a></td><td>3221-4261</td></tr>
+          <tr><td>Estágios e Egressos<span class="resp">Delcio Vieira Neto</span></td><td><a href="mailto:estagio.lgs@ifsc.edu.br">estagio.lgs@ifsc.edu.br</a></td><td>3221-4280</td></tr>
+          <tr><td>Biblioteca<span class="resp">Fernanda Leticia de Freitas Pinheiro Guimarães Alves</span></td><td><a href="mailto:bib.lgs@ifsc.edu.br">bib.lgs@ifsc.edu.br</a></td><td>3221-4240</td></tr>
+          <tr><td>Núcleo de Educação a Distância (NEaD)<span class="resp">Edinilson da Silva Vida</span></td><td><a href="mailto:nead.lgs@ifsc.edu.br">nead.lgs@ifsc.edu.br</a></td><td>3221-4281</td></tr>
+          <tr><td>Núcleo de Acessibilidade Educacional (NAE)<span class="resp">Luciane Bittencourt Gomes Batista de Oliveira</span></td><td><a href="mailto:nae.lgs@ifsc.edu.br">nae.lgs@ifsc.edu.br</a></td><td>3221-4275</td></tr>
+
+          <tr class="grupo"><th colspan="3">Coordenações de curso</th></tr>
+          <tr><td>Ciência da Computação<span class="resp">Alexandre Perin de Souza</span></td><td><a href="mailto:computacao.grad.lgs@ifsc.edu.br">computacao.grad.lgs@ifsc.edu.br</a></td><td>3221-4257</td></tr>
+          <tr><td>Engenharia Mecânica<span class="resp">Alexandre Mendes de Castro</span></td><td><a href="mailto:eng.mecanica.lgs@ifsc.edu.br">eng.mecanica.lgs@ifsc.edu.br</a></td><td>3221-4260</td></tr>
+          <tr><td>Engenharia Química<span class="resp">Carolina Berger</span></td><td><a href="mailto:eng.quimica.lgs@ifsc.edu.br">eng.quimica.lgs@ifsc.edu.br</a></td><td>3221-4246</td></tr>
+          <tr><td>Tecnologia em Gestão do Agronegócio<span class="resp">José Mecabo Junior</span></td><td><a href="mailto:agronegocio.grad.lgs@ifsc.edu.br">agronegocio.grad.lgs@ifsc.edu.br</a></td><td>3221-4259</td></tr>
+          <tr><td>Técnico em Administração / Especialização em Marketing<span class="resp">Joelma Kremer</span></td><td><a href="mailto:administracao.tec.lgs@ifsc.edu.br">administracao.tec.lgs@ifsc.edu.br</a></td><td>3221-4244</td></tr>
+          <tr><td>Técnico em Agroecologia<span class="resp">Paula Iaschitzki Ferreira</span></td><td><a href="mailto:agroecologia.tec.lgs@ifsc.edu.br">agroecologia.tec.lgs@ifsc.edu.br</a></td><td>3221-4245</td></tr>
+          <tr><td>Técnico em Análises Químicas / Esp. em Tecnologias e Práticas Educacionais<span class="resp">Vicente Rodrigues de Almeida</span></td><td><a href="mailto:analisesquimicas.tec.lgs@ifsc.edu.br">analisesquimicas.tec.lgs@ifsc.edu.br</a><br><a href="mailto:tpe.pos.lgs@ifsc.edu.br">tpe.pos.lgs@ifsc.edu.br</a></td><td>3221-4249</td></tr>
+          <tr><td>Técnico em Biotecnologia<span class="resp">Leilane Costa de Conto</span></td><td><a href="mailto:biotecnologia.tec.lgs@ifsc.edu.br">biotecnologia.tec.lgs@ifsc.edu.br</a></td><td>3221-4249</td></tr>
+          <tr><td>Técnico em Desenvolvimento de Sistemas<span class="resp">Fabio Aiub Sperotto</span></td><td><a href="mailto:desenvolvimento.tec.lgs@ifsc.edu.br">desenvolvimento.tec.lgs@ifsc.edu.br</a></td><td>3221-4255</td></tr>
+          <tr><td>Técnico em Eletromecânica<span class="resp">Gabriel Granzotto Madruga</span></td><td><a href="mailto:eletromecanica.tec.lgs@ifsc.edu.br">eletromecanica.tec.lgs@ifsc.edu.br</a></td><td>3221-4252</td></tr>
+          <tr><td>Técnico em Informática para Internet<span class="resp">Adriana Salvador Zanini</span></td><td><a href="mailto:informatica.tec.lgs@ifsc.edu.br">informatica.tec.lgs@ifsc.edu.br</a></td><td>3221-4255</td></tr>
+          <tr><td>Técnico em Mecânica<span class="resp">Ricardo Teran Muhl</span></td><td><a href="mailto:mecanica.tec.lgs@ifsc.edu.br">mecanica.tec.lgs@ifsc.edu.br</a></td><td>3221-4288</td></tr>
+          <tr><td>Técnico em Mecatrônica<span class="resp">Darlan Felipe Klotz</span></td><td><a href="mailto:mecatronica.tec.lgs@ifsc.edu.br">mecatronica.tec.lgs@ifsc.edu.br</a></td><td>3221-4251</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="vazio" id="contato-vazio">Nenhum contato encontrado.</p>
+  </div>
+</section>
+
+<!-- DOCUMENTOS -->
+<section id="documentos">
+  <div class="wrap">
+    <h2><i class="fa-solid fa-folder-tree" aria-hidden="true"></i> Documentos, normas e arquivos</h2>
+    <p class="sub">Biblioteca de referência com os arquivos citados neste guia. Normas são revisadas com frequência: antes de decidir algo, confira a versão vigente em <a href="https://www.ifsc.edu.br/web/portal-do-servidor/normas-institucionais" target="_blank" rel="noopener">Normas institucionais</a>.</p>
+
+    <div class="grupo-titulo">Para começar</div>
+    <div class="docs">
+      <a href="https://www.ifsc.edu.br/documents/d/asset-library-18564076/programa-de-ambientacao-de-novos-servidores-pdf" target="_blank" rel="noopener"><span class="ic pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></span><span><strong>Programa de Ambientação de Novos Servidores</strong><small>IFSC · etapas e cargas horárias</small></span></a>
+      <a href="https://www.gov.br/gestao/pt-br/central-de-conteudo/publicacoes/guias/guia_novos_servidores.pdf" target="_blank" rel="noopener"><span class="ic pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></span><span><strong>Guia de Novos Servidores</strong><small>Ministério da Gestão · governo federal</small></span></a>
+      <a href="https://ifsc.edu.br/documents/d/documentos-norteadores/regimento_geral_do_ifsc_alterado_em_11_dezembro_2023-pdf" target="_blank" rel="noopener"><span class="ic pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></span><span><strong>Regimento Geral do IFSC</strong><small>Estrutura e funcionamento · alterado em dez/2023</small></span></a>
+      <a href="https://www.ifsc.edu.br/web/campus-lages/documentos-norteadores" target="_blank" rel="noopener"><span class="ic"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></span><span><strong>Documentos norteadores do câmpus</strong><small>PPCs, regulamentos e planos de Lages</small></span></a>
+    </div>
+
+    <div class="grupo-titulo">Ensino e atividade docente</div>
+    <div class="docs">
+      <a href="https://ifsc.edu.br/documents/35989/1686355/RDP+2018/4b801ee9-8356-45c5-be50-6366d9f4e2c3" target="_blank" rel="noopener"><span class="ic pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></span><span><strong>RDP — Resolução CONSUP nº 20/2018</strong><small>Regulamento Didático-Pedagógico</small></span></a>
+      <a href="https://ifsc.edu.br/documents/d/noticias/resolucao_consup_40_2023_ch_docente" target="_blank" rel="noopener"><span class="ic pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></span><span><strong>Resolução CONSUP nº 40/2023</strong><small>Atividade docente e carga horária (PSAD/RSAD)</small></span></a>
+      <a href="https://wiki.sj.ifsc.edu.br/images/4/4d/RESOL_CEPE_63_2025-07-03_Cria_CCD.pdf" target="_blank" rel="noopener"><span class="ic pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></span><span><strong>Resolução CEPE nº 63/2025</strong><small>Código de Convivência Discente</small></span></a>
+      <a href="https://psad.ifsc.edu.br" target="_blank" rel="noopener"><span class="ic"><i class="fa-solid fa-globe" aria-hidden="true"></i></span><span><strong>Sistema PSAD/RSAD</strong><small>Prazos e preenchimento</small></span></a>
+    </div>
+
+    <div class="grupo-titulo">Gestão de pessoas</div>
+    <div class="docs">
+      <a href="https://linkdigital.ifsc.edu.br/files/Resoluo_11.2019_alterada_em_20_03_2023.pdf" target="_blank" rel="noopener"><span class="ic pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></span><span><strong>Resolução nº 11/2019/CDP</strong><small>Licença para capacitação (alterada em 20/03/2023)</small></span></a>
+      <a href="https://linkdigital.ifsc.edu.br/files/Resolucao_07_2023_CDP_-_Programa_Avaliacao_Desempenho_Estveis.pdf" target="_blank" rel="noopener"><span class="ic pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></span><span><strong>Resolução nº 07/2023/CDP</strong><small>Programa de avaliação de desempenho (estáveis)</small></span></a>
+      <a href="https://www.ifsc.edu.br/web/portal-do-servidor/processos" target="_blank" rel="noopener"><span class="ic"><i class="fa-solid fa-diagram-next" aria-hidden="true"></i></span><span><strong>Processos mapeados</strong><small>Fluxos de requerimentos no Portal do Servidor</small></span></a>
+    </div>
+
+    <div class="grupo-titulo">Legislação federal</div>
+    <div class="docs">
+      <a href="https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm" target="_blank" rel="noopener"><span class="ic lei"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span><span><strong>Lei nº 8.112/1990</strong><small>Regime jurídico dos servidores federais</small></span></a>
+      <a href="https://www.planalto.gov.br/ccivil_03/decreto/d1171.htm" target="_blank" rel="noopener"><span class="ic lei"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span><span><strong>Decreto nº 1.171/1994</strong><small>Código de Ética do servidor</small></span></a>
+      <a href="https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11091.htm" target="_blank" rel="noopener"><span class="ic lei"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span><span><strong>Lei nº 11.091/2005</strong><small>Carreira PCCTAE</small></span></a>
+      <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12772.htm" target="_blank" rel="noopener"><span class="ic lei"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span><span><strong>Lei nº 12.772/2012</strong><small>Carreira docente EBTT</small></span></a>
+      <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12863.htm" target="_blank" rel="noopener"><span class="ic lei"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span><span><strong>Lei nº 12.863/2013</strong><small>Altera a carreira EBTT (RSC)</small></span></a>
+      <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener"><span class="ic lei"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span><span><strong>Lei nº 13.709/2018 (LGPD)</strong><small>Proteção de dados pessoais</small></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <h2><i class="fa-solid fa-circle-question" aria-hidden="true"></i> Dúvidas frequentes</h2>
+    <p class="sub">Respostas rápidas para o que mais se pergunta nas primeiras semanas.</p>
+    <details><summary>Não consigo entrar no SIGAA/SIGRH/SIPAC. A quem recorro?</summary><div>Procure a TI do câmpus em <a href="mailto:suporte.ti.lgs@ifsc.edu.br">suporte.ti.lgs@ifsc.edu.br</a> ou (49) 3221-4221. Se o problema for cadastro funcional (lotação, cargo), fale com a CGP.</div></details>
+    <details><summary>Quando recebo o primeiro salário?</summary><div>Depende da data de exercício e do fechamento da folha. Quando o exercício ocorre após o fechamento, os valores vêm no mês seguinte, de forma retroativa. Acompanhe o contracheque no SouGov.br e tire dúvidas com a CGP.</div></details>
+    <details><summary>Como solicito um auxílio (transporte, pré-escolar, saúde)?</summary><div>Pelo SIGRH, com os documentos indicados. Veja <a href="https://www.ifsc.edu.br/web/portal-do-servidor/beneficios-legais" target="_blank" rel="noopener">Benefícios Legais</a> e confirme o fluxo com a CGP.</div></details>
+    <details><summary>Onde vejo os horários das turmas e dos professores?</summary><div>Em <a href="https://www.ifsc.edu.br/web/campus-lages/horario-de-aula" target="_blank" rel="noopener">Horário de aula</a> e <a href="https://www.ifsc.edu.br/web/campus-lages/horario-dos-professores" target="_blank" rel="noopener">Horário dos professores</a>, no site do câmpus.</div></details>
+    <details><summary>Um estudante precisa de apoio pedagógico, psicológico ou de acessibilidade. O que faço?</summary><div>Encaminhe à Coordenadoria Pedagógica (<a href="mailto:npe.lgs@ifsc.edu.br">npe.lgs@ifsc.edu.br</a> · 3221-4270) e, em questões de acessibilidade, ao NAE (<a href="mailto:nae.lgs@ifsc.edu.br">nae.lgs@ifsc.edu.br</a> · 3221-4275).</div></details>
+    <details><summary>Quero oferecer um curso a distância ou usar o Moodle na minha disciplina.</summary><div>Converse com o Núcleo de Educação a Distância (<a href="mailto:nead.lgs@ifsc.edu.br">nead.lgs@ifsc.edu.br</a> · 3221-4281).</div></details>
+    <details><summary>Preciso comprar material ou equipamento para meu setor ou projeto.</summary><div>Fale com a Coordenadoria de Compras e Materiais (<a href="mailto:compras.lages@ifsc.edu.br">compras.lages@ifsc.edu.br</a> · 3221-4232). Compras seguem calendário anual de planejamento: antecipe-se.</div></details>
+    <details><summary>Vou orientar estágio. Por onde começo?</summary><div>A Coordenadoria de Estágios (<a href="mailto:estagio.lgs@ifsc.edu.br">estagio.lgs@ifsc.edu.br</a> · 3221-4280) cuida de termos de compromisso, convênios e acompanhamento. Veja também a página de <a href="https://www.ifsc.edu.br/web/campus-lages/estagio" target="_blank" rel="noopener">Estágio</a>.</div></details>
+  </div>
+</section>
+
+<!-- GLOSSÁRIO -->
+<section id="glossario">
+  <div class="wrap">
+    <h2><i class="fa-solid fa-spell-check" aria-hidden="true"></i> Glossário de siglas</h2>
+    <p class="sub">O IFSC tem muitas siglas. Use a busca abaixo.</p>
+    <input class="busca" id="busca" type="search" placeholder="Buscar sigla ou termo…" aria-label="Buscar no glossário">
+    <dl class="glos" id="glos">
+      <div><dt>TAE</dt><dd>Técnico-Administrativo em Educação</dd></div>
+      <div><dt>EBTT</dt><dd>Ensino Básico, Técnico e Tecnológico (carreira docente)</dd></div>
+      <div><dt>CGP</dt><dd>Coordenadoria de Gestão de Pessoas do câmpus</dd></div>
+      <div><dt>DGP</dt><dd>Diretoria de Gestão de Pessoas (Reitoria)</dd></div>
+      <div><dt>DAM</dt><dd>Departamento de Administração do câmpus</dd></div>
+      <div><dt>DEPE</dt><dd>Departamento de Ensino, Pesquisa e Extensão do câmpus</dd></div>
+      <div><dt>CTIC</dt><dd>Coordenadoria de Tecnologia da Informação e Comunicação</dd></div>
+      <div><dt>NEaD</dt><dd>Núcleo de Educação a Distância</dd></div>
+      <div><dt>NAE</dt><dd>Núcleo de Acessibilidade Educacional</dd></div>
+      <div><dt>NAPNE</dt><dd>Núcleo de Atendimento às Pessoas com Necessidades Específicas</dd></div>
+      <div><dt>PROEN / PROPPI / PROEX / PROAD / PRODIN</dt><dd>Pró-Reitorias de Ensino; Pesquisa, Pós-Graduação e Inovação; Extensão e Relações Externas; Administração; Desenvolvimento Institucional</dd></div>
+      <div><dt>CONSUP</dt><dd>Conselho Superior — órgão máximo deliberativo do IFSC</dd></div>
+      <div><dt>CEPE</dt><dd>Colegiado de Ensino, Pesquisa e Extensão</dd></div>
+      <div><dt>CODIR</dt><dd>Colégio de Dirigentes</dd></div>
+      <div><dt>PDI (institucional)</dt><dd>Plano de Desenvolvimento Institucional</dd></div>
+      <div><dt>PDI (servidor)</dt><dd>Programa de Desenvolvimento Inicial para novos servidores federais</dd></div>
+      <div><dt>PPC</dt><dd>Projeto Pedagógico de Curso</dd></div>
+      <div><dt>PSAD</dt><dd>Plano Semestral de Atividade Docente</dd></div>
+      <div><dt>RSAD</dt><dd>Relatório Semestral de Atividade Docente</dd></div>
+      <div><dt>PRSAD</dt><dd>Plano e Relatório Semestral de Atividade Docente (o conjunto)</dd></div>
+      <div><dt>RDP</dt><dd>Regulamento Didático-Pedagógico do IFSC</dd></div>
+      <div><dt>DIREN / DIREX</dt><dd>Diretoria de Ensino (PROEN) / Diretoria de Extensão (PROEX)</dd></div>
+      <div><dt>FIC</dt><dd>Cursos de Formação Inicial e Continuada</dd></div>
+      <div><dt>Fluxo contínuo</dt><dd>Edital permanente para cadastrar projetos sem recursos financeiros</dd></div>
+      <div><dt>RSC</dt><dd>Reconhecimento de Saberes e Competências</dd></div>
+      <div><dt>CPPD</dt><dd>Comissão Permanente de Pessoal Docente</dd></div>
+      <div><dt>CIS</dt><dd>Comissão Interna de Supervisão do PCCTAE</dd></div>
+      <div><dt>CDP</dt><dd>Colegiado de Desenvolvimento de Pessoas</dd></div>
+      <div><dt>CPA</dt><dd>Comissão Própria de Avaliação</dd></div>
+      <div><dt>CISSP</dt><dd>Comissão Interna de Saúde do Servidor Público</dd></div>
+      <div><dt>NDE</dt><dd>Núcleo Docente Estruturante</dd></div>
+      <div><dt>PDP</dt><dd>Plano de Desenvolvimento de Pessoas</dd></div>
+      <div><dt>CPRSC</dt><dd>Conselho Permanente para o Reconhecimento de Saberes e Competências (MEC)</dd></div>
+      <div><dt>RT</dt><dd>Retribuição por Titulação (docentes)</dd></div>
+      <div><dt>IQ</dt><dd>Incentivo à Qualificação (TAEs)</dd></div>
+      <div><dt>PCCTAE</dt><dd>Plano de Carreira dos Cargos Técnico-Administrativos em Educação</dd></div>
+      <div><dt>PGD</dt><dd>Programa de Gestão e Desempenho</dd></div>
+      <div><dt>PETRVS</dt><dd>Sistema de planos de trabalho do PGD</dd></div>
+      <div><dt>SIGAA / SIGRH / SIPAC</dt><dd>Sistemas integrados acadêmico, de recursos humanos e administrativo</dd></div>
+      <div><dt>SCDP</dt><dd>Sistema de Concessão de Diárias e Passagens</dd></div>
+      <div><dt>EPT</dt><dd>Educação Profissional e Tecnológica</dd></div>
+      <div><dt>ENAP</dt><dd>Escola Nacional de Administração Pública</dd></div>
+      <div><dt>AEE</dt><dd>Atendimento Educacional Especializado</dd></div>
+      <div><dt>LGPD</dt><dd>Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018)</dd></div>
+    </dl>
+    <p class="vazio" id="glos-vazio">Nenhum termo encontrado.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <h4>Guia de Ambientação · IFSC Câmpus Lages</h4>
+      Elaborado por servidores do câmpus para apoiar quem está chegando. Não substitui as normas e comunicações oficiais — confira sempre em <a href="https://www.ifsc.edu.br" target="_blank" rel="noopener">ifsc.edu.br</a> e com a CGP.<br>
+      Última atualização: dezembro de 2026. Encontrou algo desatualizado? Avise a CGP (<a href="mailto:cgp.lgs@ifsc.edu.br">cgp.lgs@ifsc.edu.br</a>).
+    </div>
+    <div>
+      <h4>Câmpus Lages</h4>
+      <ul>
+        <li>Rua Heitor Villa Lobos, 222</li>
+        <li>São Francisco · Lages/SC</li>
+        <li>CEP 88506-400</li>
+        <li><a href="tel:+554932214200">(49) 3221-4200</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Links</h4>
+      <ul>
+        <li><a href="https://www.ifsc.edu.br/web/campus-lages" target="_blank" rel="noopener">Site do câmpus</a></li>
+        <li><a href="https://www.ifsc.edu.br/web/portal-do-servidor/inicio" target="_blank" rel="noopener">Portal do Servidor</a></li>
+        <li><a href="https://www.ifsc.edu.br/web/campus-lages/horarios-e-contatos-dos-setores" target="_blank" rel="noopener">Contatos oficiais</a></li>
+        <li><a href="#">Voltar ao topo</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<button class="subir" id="subir" aria-label="Voltar ao topo"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+
+<script>
+(function(){
+  var CHAVE = "ambientacao-lages-v1";
+  var caixas = Array.prototype.slice.call(document.querySelectorAll('.item input[type=checkbox]'));
+  var estado = {};
+  try { estado = JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch(e) { estado = {}; }
+
+  function visivel(c){ return !c.closest('.item').classList.contains('oculto'); }
+  function atualizar(){
+    var v = caixas.filter(visivel), feitos = v.filter(function(c){ return c.checked; }).length;
+    var pct = v.length ? Math.round(feitos / v.length * 100) : 0;
+    document.getElementById('barra').style.width = pct + '%';
+    document.getElementById('pct').textContent = pct + '%';
+    document.getElementById('barra-wrap').setAttribute('aria-valuenow', pct);
+    document.querySelectorAll('.fase').forEach(function(f){
+      var cs = Array.prototype.slice.call(f.querySelectorAll('input[type=checkbox]')).filter(visivel);
+      var ok = cs.filter(function(c){ return c.checked; }).length;
+      f.querySelector('.cont').textContent = ok + '/' + cs.length;
+    });
+  }
+  function salvar(){ try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch(e) {} }
+
+  caixas.forEach(function(c){
+    c.checked = !!estado[c.id];
+    c.addEventListener('change', function(){ estado[c.id] = c.checked; salvar(); atualizar(); });
+  });
+
+  document.querySelectorAll('.aba').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.aba').forEach(function(x){ x.setAttribute('aria-selected','false'); });
+      b.setAttribute('aria-selected','true');
+      var filtro = b.dataset.filtro;
+      document.querySelectorAll('.item').forEach(function(it){
+        var p = it.dataset.perfil;
+        it.classList.toggle('oculto', filtro !== 'todos' && !!p && p !== filtro);
+      });
+      atualizar();
+    });
+  });
+
+  document.getElementById('limpar').addEventListener('click', function(){
+    if (!confirm('Desmarcar todos os itens do checklist?')) return;
+    estado = {}; caixas.forEach(function(c){ c.checked = false; }); salvar(); atualizar();
+  });
+
+  function norm(s){ return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
+
+  document.getElementById('busca').addEventListener('input', function(e){
+    var q = norm(e.target.value), n = 0;
+    document.querySelectorAll('#glos > div').forEach(function(d){
+      var ok = norm(d.textContent).indexOf(q) > -1;
+      d.style.display = ok ? '' : 'none'; if (ok) n++;
+    });
+    document.getElementById('glos-vazio').style.display = n ? 'none' : 'block';
+  });
+
+  document.getElementById('busca-contato').addEventListener('input', function(e){
+    var q = norm(e.target.value), n = 0;
+    var linhas = document.querySelectorAll('#tabela-contatos tbody tr');
+    linhas.forEach(function(tr){
+      if (tr.classList.contains('grupo')) return;
+      var ok = norm(tr.textContent).indexOf(q) > -1;
+      tr.style.display = ok ? '' : 'none'; if (ok) n++;
+    });
+    linhas.forEach(function(tr){ if (tr.classList.contains('grupo')) tr.style.display = q ? 'none' : ''; });
+    document.getElementById('contato-vazio').style.display = n ? 'none' : 'block';
+  });
+
+  // Destaca a seção atual na navegação
+  var links = {};
+  document.querySelectorAll('.links a').forEach(function(a){ links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if (en.isIntersecting && links[en.target.id]) {
+          Object.keys(links).forEach(function(k){ links[k].classList.remove('ativo'); });
+          var a = links[en.target.id]; a.classList.add('ativo');
+          a.scrollIntoView({block:'nearest', inline:'nearest'});
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function(s){ obs.observe(s); });
+  }
+
+  var subir = document.getElementById('subir');
+  window.addEventListener('scroll', function(){ subir.classList.toggle('on', window.scrollY > 600); }, {passive:true});
+  subir.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  atualizar();
+})();
+</script>
+</body>
+</html>
