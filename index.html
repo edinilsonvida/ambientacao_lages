@@ -127,7 +127,8 @@
   .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
   .sis{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:18px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s,border-color .15s;display:block}
   a.sis:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.08);border-color:var(--verde-medio);color:inherit}
-  .sis strong{display:block;color:var(--verde-esc);font-size:1.05rem;margin-bottom:2px}
+  .sis > strong{display:block;color:var(--verde-esc);font-size:1.05rem;margin-bottom:2px}
+  .sis span strong{color:var(--tinta);font-weight:700}
   .sis span{font-size:.9rem;color:var(--cinza)}
   .sis em{display:block;font-style:normal;font-size:.78rem;margin-top:8px;color:var(--verde);word-break:break-all}
   .grupo-titulo{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--cinza);margin:26px 0 10px;font-weight:700}
@@ -159,7 +160,8 @@
   .bloco h4{margin:0 0 6px;color:var(--verde-esc)}
   .cursos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
   .cursos .bloco ul{list-style:none;padding:0;margin:0}
-  .cursos .bloco li{padding:4px 0;border-top:1px dashed var(--linha);font-size:.93rem}
+  .cursos .bloco li{padding:5px 0;border-top:1px dashed var(--linha);font-size:.93rem;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .cursos .bloco li .tag{flex:none;margin-left:0}
   .cursos .bloco li:first-child{border-top:0}
   .cursos .bloco a{text-decoration:none}
   .cursos .bloco a:hover{text-decoration:underline}
@@ -200,7 +202,7 @@
   .hero .fa-solid,.btn .fa-solid,.aba[aria-selected="true"] .fa-solid,.links a.ativo .fa-solid{color:inherit}
   .rapido a .fa-solid{color:var(--verde);width:1.2em;font-size:1.1rem}
   h2 > .fa-solid{font-size:.85em;margin-right:6px}
-  .sis strong .fa-solid{width:1.3em}
+  .sis > strong .fa-solid{width:1.3em}
   .ext{font-size:.72em;margin-left:4px;color:inherit;opacity:.8}
 
   .subir{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:0;background:var(--verde);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.2);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
