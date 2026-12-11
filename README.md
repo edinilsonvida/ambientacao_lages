@@ -1,4 +1,4 @@
-# Guia de Ambientação — IFSC Câmpus Lages
+# Guia de Ambientação · IFSC – Câmpus Lages
 
 Página única (HTML estático) para recepcionar novos servidores — **TAEs e docentes** — do Instituto Federal de Santa Catarina (IFSC), Câmpus Lages. Reúne em um só lugar o que fazer nos primeiros dias, os sistemas institucionais, contatos dos setores, normas e documentos de referência.
 
